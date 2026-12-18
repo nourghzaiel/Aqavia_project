@@ -1,8 +1,11 @@
+import 'package:hawalayk/core/error/result.dart';
+import 'package:hawalayk/core/model/place.dart';
+
 /// 👤 المسؤول: العضو 4 — الداتا + البحث + الفلاتر
 /// الـ Repository يلي بتتعامل معو الـ Cubits (ما بتحكي مع الـ data source مباشرة).
-/// TODO:
-/// - جلب كل الأماكن، مكان حسب id، المينيو حسب placeId
-/// - تنظيم عمليات البحث عن الأماكن واسترجاعها
+/// ⚠️ نسخة مبدئية: جلب كل الأماكن + مكان حسب id.
+/// TODO(العضو 4): المينيو حسب placeId، وعمليات البحث.
 abstract class PlacesRepository {
-  // TODO: عرّفوا العمليات (يفضّل ترجّعوا Result<T> من core/error/result.dart)
+  Future<Result<List<Place>>> getAllPlaces();
+  Future<Result<Place>> getPlaceById(String id);
 }
