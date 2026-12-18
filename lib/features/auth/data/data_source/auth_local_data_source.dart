@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:hawalayk/core/model/user.dart';
 import 'package:hawalayk/core/util/app_constants.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 abstract class AuthLocalDataSource {
@@ -9,6 +11,8 @@ abstract class AuthLocalDataSource {
   User? getCurrentUser();
   bool isLoggedIn();
   Future<void> logout();
+  String? getAvatarPath();
+  Future<String> saveAvatar(String sourcePath);
 }
 
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
@@ -53,4 +57,42 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
 
   @override
   Future<void> logout() => _prefs.setBool(StorageKeys.isLoggedIn, false);
+
+  /// مفتاح الصورة لكل مستخدم لحاله (حتى ما تتبدل صورة حساب بحساب تاني)
+  String? _avatarKey() {
+    final user = getCurrentUser();
+    return user == null ? null : 'profile_avatar_${user.id}';
+  }
+
+  @override
+  String? getAvatarPath() {
+    final key = _avatarKey();
+    if (key == null) return null;
+    final path = _prefs.getString(key);
+    if (path == null || !File(path).existsSync()) return null;
+    return path;
+  }
+
+  @override
+  Future<String> saveAvatar(String sourcePath) async {
+    final key = _avatarKey();
+    if (key == null) throw StateError('لا يوجد مستخدم مسجّل');
+
+    final dir = await getApplicationDocumentsDirectory();
+    final dot = sourcePath.lastIndexOf('.');
+    final ext =
+        (dot != -1 && sourcePath.length - dot <= 5) ? sourcePath.substring(dot) : '.jpg';
+    // اسم فريد حتى ما يستعمل Flutter الصورة القديمة من الكاش
+    final target = '${dir.path}/avatar_${DateTime.now().millisecondsSinceEpoch}$ext';
+    await File(sourcePath).copy(target);
+
+    final old = _prefs.getString(key);
+    await _prefs.setString(key, target);
+    if (old != null) {
+      try {
+        await File(old).delete();
+      } catch (_) {}
+    }
+    return target;
+  }
 }

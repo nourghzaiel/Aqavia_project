@@ -1,3 +1,4 @@
+import 'package:hawalayk/core/model/user.dart';
 import 'package:hawalayk/features/auth/data/Repository/auth_repository.dart';
 import 'package:hawalayk/features/auth/data/data_source/auth_local_data_source.dart';
 
@@ -7,12 +8,25 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthLocalDataSource _dataSource;
 
   @override
-  Future<void> login(String email) => _dataSource.saveLogin(email);
+  Future<User> login(String email) => _dataSource.saveLogin(email);
 
   @override
-  Future<void> register(String name, String email, String phone) =>
+  Future<User> register(String name, String email, String phone) =>
       _dataSource.saveLogin(email, name: name, phone: phone);
 
   @override
+  User? getCurrentUser() => _dataSource.getCurrentUser();
+
+  @override
   bool isLoggedIn() => _dataSource.isLoggedIn();
+
+  @override
+  Future<void> logout() => _dataSource.logout();
+
+  @override
+  String? getAvatarPath() => _dataSource.getAvatarPath();
+
+  @override
+  Future<String> setAvatar(String sourcePath) =>
+      _dataSource.saveAvatar(sourcePath);
 }

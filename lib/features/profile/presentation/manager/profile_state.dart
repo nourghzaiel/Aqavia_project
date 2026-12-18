@@ -12,9 +12,13 @@ class ProfileState extends Equatable {
     this.seatsCount = 0,
     this.favoritesCount = 0,
     this.notificationsEnabled = true,
+    this.avatarPath,
   });
 
   final ViewStatus status;
+
+  /// مسار صورة الملف الشخصي المحفوظة محلياً
+  final String? avatarPath;
 
   /// المستخدم الحالي (null إذا ما في بيانات محفوظة)
   final User? user;
@@ -36,8 +40,10 @@ class ProfileState extends Equatable {
     int? seatsCount,
     int? favoritesCount,
     bool? notificationsEnabled,
+    String? avatarPath,
   }) {
     return ProfileState(
+      avatarPath: avatarPath ?? this.avatarPath,
       status: status ?? this.status,
       user: user ?? this.user,
       bookingsCount: bookingsCount ?? this.bookingsCount,
@@ -55,5 +61,6 @@ class ProfileState extends Equatable {
         seatsCount,
         favoritesCount,
         notificationsEnabled,
+        avatarPath,
       ];
 }

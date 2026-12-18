@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:hawalayk/core/style/app_colors.dart';
 import 'package:hawalayk/core/style/app_spacing.dart';
 import 'package:hawalayk/core/util/app_routes.dart';
@@ -33,10 +34,23 @@ class _ProfileViewState extends State<ProfileView> {
     if (mounted) context.go(AppRoutes.login);
   }
 
-  void _soon() {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('قريباً')));
+  /// بيفتح الاستديو، وإذا اختار المستخدم صورة بتنحفظ وبتظهر مكان أول حرف
+  Future<void> _pickAvatar() async {
+    final cubit = context.read<ProfileCubit>();
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final picked = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1024,
+        imageQuality: 85,
+      );
+      if (picked == null) return; // المستخدم رجع بدون اختيار
+      await cubit.changeAvatar(picked.path);
+    } catch (_) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('تعذّر اختيار الصورة')));
+    }
   }
 
   /// "٤ حجوزات" / "حجز واحد": المفرد، الجمع (2-10)، وغير ذلك
@@ -64,8 +78,9 @@ class _ProfileViewState extends State<ProfileView> {
                   ProfileHeader(
                     name: user?.name ?? 'مستخدم',
                     phone: user?.phone ?? '',
+                    avatarPath: state.avatarPath,
                     onEdit: () => context.push(AppRoutes.editProfile),
-                    onChangePhoto: _soon,
+                    onChangePhoto: _pickAvatar,
                   ),
                   Padding(
                     padding: AppSpacing.screenPadding,
@@ -140,12 +155,14 @@ class _ProfileViewState extends State<ProfileView> {
                             ProfileInfoTile(
                               icon: Icons.credit_card_rounded,
                               label: 'سجل المدفوعات والمنصات المحلية',
-                              onTap: _soon,
+                              onTap: () =>
+                                  context.push(AppRoutes.paymentsHistory),
                             ),
                             ProfileInfoTile(
                               icon: Icons.calendar_month_rounded,
                               label: 'إدارة الحجوزات النشطة',
-                              onTap: _soon,
+                              onTap: () =>
+                                  context.push(AppRoutes.activeBookings),
                             ),
                             ProfileInfoTile(
                               icon: Icons.notifications_none_rounded,

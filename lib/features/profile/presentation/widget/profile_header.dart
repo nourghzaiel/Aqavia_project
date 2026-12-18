@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:hawalayk/core/style/app_colors.dart';
 import 'package:hawalayk/core/style/app_icons.dart';
@@ -13,10 +15,14 @@ class ProfileHeader extends StatelessWidget {
     required this.phone,
     required this.onEdit,
     required this.onChangePhoto,
+    this.avatarPath,
   });
 
   final String name;
   final String phone;
+
+  /// مسار الصورة المحفوظة محلياً (null = نعرض أول حرف من الاسم)
+  final String? avatarPath;
   final VoidCallback onEdit;
   final VoidCallback onChangePhoto;
 
@@ -62,7 +68,11 @@ class ProfileHeader extends StatelessWidget {
                 left: 0,
                 right: 0,
                 child: Center(
-                  child: _Avatar(name: name, onChangePhoto: onChangePhoto),
+                  child: _Avatar(
+                    name: name,
+                    avatarPath: avatarPath,
+                    onChangePhoto: onChangePhoto,
+                  ),
                 ),
               ),
             ],
@@ -94,8 +104,6 @@ class ProfileHeader extends StatelessWidget {
                 ),
                 textDirection: TextDirection.ltr,
               ),
-              const SizedBox(width: 6),
-              const Icon(AppIcons.verified, size: 18, color: AppColors.gold),
             ],
           ),
         ],
@@ -108,15 +116,22 @@ class ProfileHeader extends StatelessWidget {
 }
 
 class _Avatar extends StatelessWidget {
-  const _Avatar({required this.name, required this.onChangePhoto});
+  const _Avatar({
+    required this.name,
+    required this.avatarPath,
+    required this.onChangePhoto,
+  });
 
   final String name;
+  final String? avatarPath;
   final VoidCallback onChangePhoto;
 
   @override
   Widget build(BuildContext context) {
     final initial =
         name.isEmpty ? '؟' : String.fromCharCodes(name.runes.take(1));
+    final path = avatarPath;
+    final hasImage = path != null && File(path).existsSync();
 
     return SizedBox(
       width: ProfileHeader._avatarSize,
@@ -135,10 +150,13 @@ class _Avatar extends StatelessWidget {
               ),
               child: CircleAvatar(
                 backgroundColor: AppColors.surface,
-                child: Text(
-                  initial,
-                  style: AppTextStyles.h1.copyWith(fontSize: 44),
-                ),
+                backgroundImage: hasImage ? FileImage(File(path!)) : null,
+                child: hasImage
+                    ? null
+                    : Text(
+                        initial,
+                        style: AppTextStyles.h1.copyWith(fontSize: 44),
+                      ),
               ),
             ),
           ),

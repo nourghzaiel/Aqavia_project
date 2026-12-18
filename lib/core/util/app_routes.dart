@@ -14,6 +14,8 @@ abstract class AppRoutes {
 
   // الملف الشخصي
   static const String editProfile = '/profile/edit';
+  static const String paymentsHistory = '/profile/payments';
+  static const String activeBookings = '/profile/bookings';
 
   // تفاصيل مكان
   static String placeDetails(String placeId) => '/place/$placeId';

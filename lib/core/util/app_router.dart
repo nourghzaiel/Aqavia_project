@@ -21,7 +21,8 @@ import 'package:hawalayk/features/profile/presentation/view/profile_view.dart';
 import 'package:hawalayk/features/search/presentation/view/search_view.dart';
 import 'package:hawalayk/features/shell/presentation/view/main_shell.dart';
 import 'package:hawalayk/features/splash/presentation/view/splash_view.dart';
-
+import 'package:hawalayk/features/profile/presentation/view/payments_history_view.dart';
+import 'package:hawalayk/features/profile/presentation/view/active_bookings_view.dart';
 /// 🧭 كل التنقل بالتطبيق من هون.
 ///
 /// قواعد:
@@ -68,6 +69,14 @@ abstract class AppRouter {
               path: AppRoutes.profile,
               builder: (context, state) => const ProfileView(),
               routes: [
+                GoRoute(
+                path: 'payments',
+                builder: (context, state) => const PaymentsHistoryView(),
+                ),
+                GoRoute(
+                path: 'bookings',
+                 builder: (context, state) => const ActiveBookingsView(),
+                 ),
                 GoRoute(
                   path: 'edit',
                   builder: (context, state) => const EditProfileView(),

@@ -31,6 +31,7 @@ class ProfileCubit extends Cubit<ProfileState> {
         status: ViewStatus.success,
         user: user,
         favoritesCount: favorites,
+        avatarPath: _auth.getAvatarPath(),
       ));
     } catch (_) {
       emit(state.copyWith(status: ViewStatus.failure));
@@ -39,6 +40,12 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   void setNotifications(bool enabled) =>
       emit(state.copyWith(notificationsEnabled: enabled));
+
+  /// بتنسخ الصورة المختارة لمجلد التطبيق وبتحفظ مسارها للمستخدم الحالي
+  Future<void> changeAvatar(String sourcePath) async {
+    final saved = await _auth.setAvatar(sourcePath);
+    emit(state.copyWith(avatarPath: saved));
+  }
 
   Future<void> logout() async {
     await _auth.logout();
