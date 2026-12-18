@@ -7,7 +7,8 @@ import 'package:hawalayk/core/util/app_assets.dart';
 import 'package:hawalayk/core/util/app_constants.dart';
 import 'package:hawalayk/core/util/app_routes.dart';
 import 'package:hawalayk/core/widget/corner_waves.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hawalayk/features/auth/presentation/manager/auth_cubit.dart';
 /// شاشة البداية. حالياً بتروح على Login.
 /// TODO(العضو 5): إذا المستخدم مسجّل دخول (AuthCubit) روح على AppRoutes.map بدل login.
 class SplashView extends StatefulWidget {
@@ -24,9 +25,11 @@ class _SplashViewState extends State<SplashView> {
   void initState() {
     super.initState();
     _timer = Timer(AppConstants.splashDuration, () {
-      if (mounted) context.go(AppRoutes.login);
-    });
-  }
+  if (!mounted) return;
+  final loggedIn = context.read<AuthCubit>().isLoggedIn;
+  context.go(loggedIn ? AppRoutes.map : AppRoutes.login);
+   });
+      }
 
   @override
   void dispose() {
