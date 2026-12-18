@@ -4,6 +4,8 @@ import 'package:hawalayk/features/favorites/data/data_source/favorites_local_dat
 class FavoritesRepositoryImpl implements FavoritesRepository {
   FavoritesRepositoryImpl(this._dataSource);
 
-  // ignore: unused_field
   final FavoritesLocalDataSource _dataSource;
+
+  @override
+  List<String> getFavoriteIds() => _dataSource.getFavoriteIds();
 }
