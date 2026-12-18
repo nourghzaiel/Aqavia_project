@@ -4,6 +4,15 @@ import 'package:hawalayk/features/auth/data/data_source/auth_local_data_source.d
 class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl(this._dataSource);
 
-  // ignore: unused_field
   final AuthLocalDataSource _dataSource;
+
+  @override
+  Future<void> login(String email) => _dataSource.saveLogin(email);
+
+  @override
+  Future<void> register(String name, String email, String phone) =>
+      _dataSource.saveLogin(email, name: name, phone: phone);
+
+  @override
+  bool isLoggedIn() => _dataSource.isLoggedIn();
 }
