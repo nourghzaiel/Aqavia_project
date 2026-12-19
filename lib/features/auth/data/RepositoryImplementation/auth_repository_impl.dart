@@ -24,6 +24,14 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> logout() => _dataSource.logout();
 
   @override
+  Future<User> updateProfile({
+    required String name,
+    required String email,
+    required String phone,
+  }) =>
+      _dataSource.updateUser(name: name, email: email, phone: phone);
+
+  @override
   String? getAvatarPath() => _dataSource.getAvatarPath();
 
   @override

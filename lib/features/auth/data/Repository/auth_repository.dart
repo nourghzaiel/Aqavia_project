@@ -7,6 +7,13 @@ abstract class AuthRepository {
   bool isLoggedIn();
   Future<void> logout();
 
+  /// تعديل بيانات المستخدم الحالي وبترجّع المستخدم المحدّث
+  Future<User> updateProfile({
+    required String name,
+    required String email,
+    required String phone,
+  });
+
   /// مسار صورة الملف الشخصي للمستخدم الحالي (null إذا ما في)
   String? getAvatarPath();
 

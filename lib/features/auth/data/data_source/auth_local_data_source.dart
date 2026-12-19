@@ -13,6 +13,11 @@ abstract class AuthLocalDataSource {
   Future<void> logout();
   String? getAvatarPath();
   Future<String> saveAvatar(String sourcePath);
+  Future<User> updateUser({
+    required String name,
+    required String email,
+    required String phone,
+  });
 }
 
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
@@ -50,6 +55,21 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     } catch (_) {
       return null; // بيانات قديمة بدون id
     }
+  }
+
+  /// تعديل بيانات المستخدم الحالي (نفس الـ id، فتضل صورتو ومفضلتو لإلو)
+  @override
+  Future<User> updateUser({
+    required String name,
+    required String email,
+    required String phone,
+  }) async {
+    final current = getCurrentUser();
+    if (current == null) throw StateError('لا يوجد مستخدم مسجّل');
+
+    final user = User(id: current.id, name: name, email: email, phone: phone);
+    await _prefs.setString(StorageKeys.currentUser, jsonEncode(user.toJson()));
+    return user;
   }
 
   @override

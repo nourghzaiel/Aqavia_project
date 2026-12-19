@@ -25,20 +25,27 @@ class ProfileStatCard extends StatelessWidget {
         children: [
           Icon(icon, color: AppColors.primary, size: 30),
           const SizedBox(height: 8),
-          Text(
-            label,
-            style: AppTextStyles.caption,
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          // FittedBox: إذا النص أعرض من الكرت بيصغّر لحتى يبين كامل بسطر وحد
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              style: AppTextStyles.caption,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              softWrap: false,
+            ),
           ),
           const SizedBox(height: 4),
-          Text(
-            value,
-            style: AppTextStyles.title.copyWith(fontWeight: FontWeight.w800),
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              value,
+              style: AppTextStyles.title.copyWith(fontWeight: FontWeight.w800),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              softWrap: false,
+            ),
           ),
         ],
       ),

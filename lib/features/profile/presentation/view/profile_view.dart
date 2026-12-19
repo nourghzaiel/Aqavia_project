@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:hawalayk/core/style/app_colors.dart';
 import 'package:hawalayk/core/style/app_spacing.dart';
 import 'package:hawalayk/core/util/app_routes.dart';
 import 'package:hawalayk/features/profile/presentation/manager/profile_cubit.dart';
@@ -77,7 +76,6 @@ class _ProfileViewState extends State<ProfileView> {
                 children: [
                   ProfileHeader(
                     name: user?.name ?? 'مستخدم',
-                    phone: user?.phone ?? '',
                     avatarPath: state.avatarPath,
                     onEdit: () => context.push(AppRoutes.editProfile),
                     onChangePhoto: _pickAvatar,
@@ -163,17 +161,6 @@ class _ProfileViewState extends State<ProfileView> {
                               label: 'إدارة الحجوزات النشطة',
                               onTap: () =>
                                   context.push(AppRoutes.activeBookings),
-                            ),
-                            ProfileInfoTile(
-                              icon: Icons.notifications_none_rounded,
-                              label: 'تنبيهات الحجوزات',
-                              trailing: Switch(
-                                value: state.notificationsEnabled,
-                                activeTrackColor: AppColors.gold,
-                                onChanged: (v) => context
-                                    .read<ProfileCubit>()
-                                    .setNotifications(v),
-                              ),
                             ),
                           ],
                         ),

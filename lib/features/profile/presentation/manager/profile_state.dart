@@ -11,7 +11,6 @@ class ProfileState extends Equatable {
     this.bookingsCount = 0,
     this.seatsCount = 0,
     this.favoritesCount = 0,
-    this.notificationsEnabled = true,
     this.avatarPath,
   });
 
@@ -30,16 +29,12 @@ class ProfileState extends Equatable {
   /// عدد الأماكن المفضلة
   final int favoritesCount;
 
-  /// مفتاح "تنبيهات الحجوزات"
-  final bool notificationsEnabled;
-
   ProfileState copyWith({
     ViewStatus? status,
     User? user,
     int? bookingsCount,
     int? seatsCount,
     int? favoritesCount,
-    bool? notificationsEnabled,
     String? avatarPath,
   }) {
     return ProfileState(
@@ -49,7 +44,6 @@ class ProfileState extends Equatable {
       bookingsCount: bookingsCount ?? this.bookingsCount,
       seatsCount: seatsCount ?? this.seatsCount,
       favoritesCount: favoritesCount ?? this.favoritesCount,
-      notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
     );
   }
 
@@ -60,7 +54,6 @@ class ProfileState extends Equatable {
         bookingsCount,
         seatsCount,
         favoritesCount,
-        notificationsEnabled,
         avatarPath,
       ];
 }

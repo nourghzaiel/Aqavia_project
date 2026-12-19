@@ -38,8 +38,16 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
   }
 
-  void setNotifications(bool enabled) =>
-      emit(state.copyWith(notificationsEnabled: enabled));
+  /// حفظ الاسم والإيميل والهاتف (من شاشة تعديل الملف الشخصي)
+  Future<void> updateProfile({
+    required String name,
+    required String email,
+    required String phone,
+  }) async {
+    final user =
+        await _auth.updateProfile(name: name, email: email, phone: phone);
+    emit(state.copyWith(user: user));
+  }
 
   /// بتنسخ الصورة المختارة لمجلد التطبيق وبتحفظ مسارها للمستخدم الحالي
   Future<void> changeAvatar(String sourcePath) async {

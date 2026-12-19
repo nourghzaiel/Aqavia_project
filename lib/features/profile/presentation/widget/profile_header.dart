@@ -2,24 +2,21 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:hawalayk/core/style/app_colors.dart';
-import 'package:hawalayk/core/style/app_icons.dart';
 import 'package:hawalayk/core/style/app_shapes.dart';
 import 'package:hawalayk/core/style/app_text_styles.dart';
 
 /// 👤 المسؤول: العضو 5 — تسجيل الدخول + المفضلة + البروفايل
-/// رأس الملف الشخصي: خلفية عنابية منحنية + صورة (حرف أول) + اسم + هاتف + زر التعديل
+/// رأس الملف الشخصي: خلفية عنابية منحنية + صورة (حرف أول) + اسم + زر التعديل
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({
     super.key,
     required this.name,
-    required this.phone,
     required this.onEdit,
     required this.onChangePhoto,
     this.avatarPath,
   });
 
   final String name;
-  final String phone;
 
   /// مسار الصورة المحفوظة محلياً (null = نعرض أول حرف من الاسم)
   final String? avatarPath;
@@ -89,25 +86,7 @@ class ProfileHeader extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
         ),
-        if (phone.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(AppIcons.phone, size: 16, color: AppColors.textSecondary),
-              const SizedBox(width: 6),
-              Text(
-                phone,
-                style: AppTextStyles.body.copyWith(
-                  color: AppColors.textSecondary,
-                  fontSize: 15,
-                ),
-                textDirection: TextDirection.ltr,
-              ),
-            ],
-          ),
-        ],
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         _EditButton(onTap: onEdit),
         const SizedBox(height: 20),
       ],
