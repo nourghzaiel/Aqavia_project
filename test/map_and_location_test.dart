@@ -4,10 +4,12 @@ import 'package:latlong2/latlong.dart';
 import 'package:hawalayk/core/error/result.dart';
 import 'package:hawalayk/core/model/place.dart';
 import 'package:hawalayk/core/util/view_status.dart';
+import 'package:hawalayk/features/filters/data/model/place_filter.dart';
 import 'package:hawalayk/features/map/data/Repository/location_repository.dart';
 import 'package:hawalayk/features/map/data/model/location_failures.dart';
 import 'package:hawalayk/features/map/presentation/manager/location_cubit.dart';
 import 'package:hawalayk/features/map/presentation/manager/map_cubit.dart';
+import 'package:hawalayk/features/map/presentation/place_map_extension.dart';
 
 class _FakeLocationRepository implements LocationRepository {
   _FakeLocationRepository(this.result);
@@ -32,33 +34,73 @@ const _cafe = Place(
   type: PlaceType.cafe,
   lat: 33.51,
   lng: 36.27,
+  rating: 4.5,
+  description: '',
+  images: [],
+  status: PlaceStatus.open,
+);
+
+const _restaurantClosed = Place(
+  id: '2',
+  name: 'مطعم تجريبي',
+  type: PlaceType.restaurant,
+  lat: 33.52,
+  lng: 36.28,
+  rating: 4,
+  description: '',
+  images: [],
+  status: PlaceStatus.closed,
+);
+
+const _far = Place(
+  id: '3',
+  name: 'مكان بعيد',
+  type: PlaceType.restaurant,
+  lat: 33.61,
+  lng: 36.27,
+  rating: 4,
+  description: '',
+  images: [],
+  status: PlaceStatus.open,
 );
 
 void main() {
-  group('Place', () {
-    test('fromJson / toJson round trip', () {
-      final json = {
-        'id': 7,
-        'name': 'مطعم',
-        'type': 'restaurant',
-        'lat': 33.5,
-        'lng': 36.3,
-        'rating': 4,
-        'images': ['a.png'],
-        'isOpen': false,
-        'familyFriendly': true,
-      };
-      final place = Place.fromJson(json);
-      expect(place.id, '7');
-      expect(place.isRestaurant, isTrue);
-      expect(place.rating, 4.0);
-      expect(place.isOpen, isFalse);
-      expect(place.position, const LatLng(33.5, 36.3));
-      expect(Place.fromJson(place.toJson()), place);
+  group('Place map extension', () {
+    test('position / isCafe / isOpen / typeLabel', () {
+      expect(_cafe.position, const LatLng(33.51, 36.27));
+      expect(_cafe.isCafe, isTrue);
+      expect(_cafe.isOpen, isTrue);
+      expect(_cafe.typeLabel, 'كافيه');
+      expect(_restaurantClosed.isCafe, isFalse);
+      expect(_restaurantClosed.isOpen, isFalse);
+      expect(_restaurantClosed.typeLabel, 'مطعم');
+    });
+  });
+
+  group('PlaceFilter distance', () {
+    const user = LatLng(33.51, 36.27);
+
+    test('keeps only places within the max distance', () {
+      const filter = PlaceFilter(maxDistanceKm: 1);
+      expect(filter.matches(_cafe, userLocation: user), isTrue); // 0 كم
+      expect(filter.matches(_far, userLocation: user), isFalse); // ~11 كم
     });
 
-    test('unknown type falls back to restaurant', () {
-      expect(PlaceType.fromString('x'), PlaceType.restaurant);
+    test('is ignored when the user location is unknown', () {
+      const filter = PlaceFilter(maxDistanceKm: 1);
+      expect(filter.matches(_far), isTrue);
+    });
+
+    test('counts as an active filter and can be cleared', () {
+      const filter = PlaceFilter(maxDistanceKm: 2);
+      expect(filter.activeCount, 1);
+      expect(filter.copyWith(clearMaxDistance: true).maxDistanceKm, isNull);
+      expect(filter.copyWith(minRating: 4).maxDistanceKm, 2);
+    });
+
+    test('apply filters the list', () {
+      const filter = PlaceFilter(maxDistanceKm: 1);
+      expect(filter.apply([_cafe, _far], userLocation: user), [_cafe]);
     });
   });
 

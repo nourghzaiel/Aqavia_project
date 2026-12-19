@@ -28,17 +28,15 @@ samples, guidance on mobile development, and a full API reference.
 | OSM + flutter_map، الـ Tiles، التكبير/التحريك، ذكر المصدر | `map_view.dart`, `map_attribution.dart` |
 | تحميل الخريطة + فشل الـ tiles (بانر + إعادة محاولة) | `map_cubit.dart` (`onMapReady`, `onTileError`, `reloadTiles`) |
 | Geolocator + الصلاحيات + رفض/رفض نهائي/GPS مطفي/تعذّر التحديد | `location_data_source.dart`, `location_failures.dart`, `location_cubit.dart` |
-| موقع المستخدم على الخريطة + زر العودة لموقعي | `user_location_marker.dart`, `recenter_button.dart` |
+| موقع المستخدم + زر العودة لموقعي | `user_location_marker.dart`, `recenter_button.dart` |
 | الأماكن كـ Markers + تمييز المطعم (ذهبي) عن الكافيه (عنابي) | `place_markers_layer.dart`, `map_legend.dart` |
 | الضغط على Marker → كرت → صفحة التفاصيل | `map_place_preview_card.dart` → `AppRoutes.placeDetails(id)` |
+| ربط الفلاتر بالخريطة + زر الفلتر | `map_view.dart` (`filter.apply`) + `FilterButton` |
+| فلتر المسافة (مطلوب من العضو 2) | `place_filter.dart` (`maxDistanceKm`) + `filters_sheet.dart` |
 
-**تعديلات خارج فيتشر الخريطة (صغيرة):**
-- `core/style/app_colors.dart`: لون `userLocation` لنقطة المستخدم.
-- صلاحيات المنصات: `AndroidManifest.xml`، `ios/Runner/Info.plist`، `macos/Runner/*` (الموقع + الإنترنت).
-- **نسخة مبدئية من شغل العضو 4** (حتى تشتغل الخريطة): `core/model/place.dart`، قراءة `assets/mock/places.json`
-  (بيانات تجريبية)، `PlacesRepository/PlacesCubit.loadPlaces()`. العضو 4 بيستبدلها/بيكمّلها بدون تغيير حقول `Place`.
-
-**نقاط الربط:** العضو 4 ← `FiltersCubit` (تمرير القائمة المفلترة لـ `PlaceMarkersLayer`)،
-العضو 3 ← `RoutePolylineLayer` داخل `children` الخاصة بـ `FlutterMap` (مكتوب TODO بالمكان).
-
-**تشغيل:** `flutter pub get && flutter run` — الاختبارات: `flutter test`.
+**ملاحظات للفريق:**
+- `Place` مو معدّل: الخريطة بتستخدم extension جاهز `place_map_extension.dart` (`position`, `isCafe`, `isOpen`).
+- فلتر المسافة بيتجاهل نفسه إذا موقع المستخدم غير معروف (ما بيخفي كل الأماكن).
+- تعديلات خارج فيتشر الخريطة: لون `AppColors.userLocation`، وصلاحيات الموقع/الإنترنت بـ `AndroidManifest.xml` و`Info.plist` (iOS/macOS) و`entitlements`.
+- ⚠️ لازم **إيقاف التطبيق بالكامل** وتشغيله من جديد (مو Hot Reload) بعد سحب هالتغييرات: الصلاحيات والـ plugins ما بتنطبق بالـ hot reload.
+- العضو 3: أضف `RoutePolylineLayer` داخل `children` الخاصة بـ `FlutterMap` (مكتوب TODO بالمكان).

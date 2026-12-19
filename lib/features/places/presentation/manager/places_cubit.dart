@@ -4,24 +4,25 @@ import 'package:hawalayk/features/places/data/Repository/places_repository.dart'
 import 'places_state.dart';
 
 /// ViewModel (MVVM). 👤 المسؤول: العضو 4 — الداتا + البحث + الفلاتر
-/// تحميل الأماكن وتوفيرها لباقي الفيتشرز (الخريطة، البحث، التفاصيل).
+/// TODO:
+/// - تحميل الأماكن وتوفيرها لباقي الفيتشرز (الخريطة، البحث، التفاصيل)
 class PlacesCubit extends Cubit<PlacesState> {
   PlacesCubit(this._repository) : super(const PlacesState());
 
   final PlacesRepository _repository;
 
   Future<void> loadPlaces() async {
-    if (state.status == ViewStatus.loading) return;
     emit(state.copyWith(status: ViewStatus.loading));
-
-    final result = await _repository.getAllPlaces();
+    final result = await _repository.getPlaces();
     result.fold(
       (failure) => emit(
-        state.copyWith(status: ViewStatus.failure, message: failure.message),
+        state.copyWith(
+          status: ViewStatus.failure,
+          errorMessage: failure.message,
+        ),
       ),
-      (places) => emit(
-        state.copyWith(status: ViewStatus.success, places: places),
-      ),
+      (places) =>
+          emit(state.copyWith(status: ViewStatus.success, places: places)),
     );
   }
 }

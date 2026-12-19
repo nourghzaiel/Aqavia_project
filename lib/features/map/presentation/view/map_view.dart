@@ -15,11 +15,15 @@ import 'package:hawalayk/core/util/app_constants.dart';
 import 'package:hawalayk/core/util/app_routes.dart';
 import 'package:hawalayk/core/util/view_status.dart';
 import 'package:hawalayk/core/widget/loading_view.dart';
+import 'package:hawalayk/features/filters/presentation/manager/filters_cubit.dart';
+import 'package:hawalayk/features/filters/presentation/manager/filters_state.dart';
+import 'package:hawalayk/features/filters/presentation/widget/filter_button.dart';
 import 'package:hawalayk/features/map/data/model/location_failures.dart';
 import 'package:hawalayk/features/map/presentation/manager/location_cubit.dart';
 import 'package:hawalayk/features/map/presentation/manager/location_state.dart';
 import 'package:hawalayk/features/map/presentation/manager/map_cubit.dart';
 import 'package:hawalayk/features/map/presentation/manager/map_state.dart';
+import 'package:hawalayk/features/map/presentation/place_map_extension.dart';
 import 'package:hawalayk/features/map/presentation/widget/map_attribution.dart';
 import 'package:hawalayk/features/map/presentation/widget/map_legend.dart';
 import 'package:hawalayk/features/map/presentation/widget/map_place_preview_card.dart';
@@ -34,7 +38,7 @@ import 'package:hawalayk/features/places/presentation/manager/places_state.dart'
 /// تاب الخريطة بالشريط السفلي: خريطة OSM تفاعلية بتعرض موقع المستخدم
 /// والمطاعم والكافيهات (Markers مميزة)، وكرت للمكان المحدد بيفتح صفحة التفاصيل.
 ///
-/// TODO(العضو 4): ربط FiltersCubit (تمرير القائمة المفلترة بدل places الكاملة).
+/// الفلاتر (FiltersCubit) مطبّقة على الـ Markers + زر الفلتر أعلى الخريطة.
 /// TODO(العضو 3): إضافة RoutePolylineLayer داخل children الخاصة بـ FlutterMap
 ///   (بعد TileLayer وقبل PlaceMarkersLayer).
 class MapView extends StatefulWidget {
@@ -51,9 +55,6 @@ class _MapViewState extends State<MapView>
     vsync: this,
     duration: const Duration(milliseconds: 650),
   );
-
-  /// لمسة لونية دافئة فوق الـ tiles لتنسجم مع ثيم التطبيق (بيج + ذهبي)
-  static const Color _tileTint = Color(0x1AC69B6D);
 
   /// أقل تكبير نوصل إلو لما نركّز على مكان
   static const double _focusZoom = 15;
@@ -173,6 +174,13 @@ class _MapViewState extends State<MapView>
     final mapState = context.watch<MapCubit>().state;
     final locationState = context.watch<LocationCubit>().state;
     final placesState = context.watch<PlacesCubit>().state;
+    final filter = context.watch<FiltersCubit>().state.filter;
+
+    // الأماكن الظاهرة = كل الأماكن بعد تطبيق الفلاتر (فلتر المسافة بيحتاج موقع المستخدم)
+    final visiblePlaces = filter.apply(
+      placesState.places,
+      userLocation: locationState.userLocation,
+    );
 
     return MultiBlocListener(
       listeners: [
@@ -182,6 +190,18 @@ class _MapViewState extends State<MapView>
               curr.cameraCommand != null &&
               prev.cameraCommand != curr.cameraCommand,
           listener: (_, state) => _handleCameraCommand(state.cameraCommand!),
+        ),
+        // إذا المكان المحدد ما عاد يطابق الفلاتر الجديدة منلغي التحديد
+        BlocListener<FiltersCubit, FiltersState>(
+          listenWhen: (prev, curr) => prev.filter != curr.filter,
+          listener: (context, state) {
+            final selected = context.read<MapCubit>().state.selectedPlace;
+            final user = context.read<LocationCubit>().state.userLocation;
+            if (selected != null &&
+                !state.filter.matches(selected, userLocation: user)) {
+              context.read<MapCubit>().clearSelection();
+            }
+          },
         ),
         // أول ما يتحدد موقع المستخدم (أو يتغير) منروح عليه
         BlocListener<LocationCubit, LocationState>(
@@ -196,13 +216,13 @@ class _MapViewState extends State<MapView>
         color: AppColors.background,
         child: Stack(
           children: [
-            _buildMap(mapState, locationState, placesState),
+            _buildMap(mapState, locationState, visiblePlaces),
             if (!mapState.isReady)
               const ColoredBox(
                 color: AppColors.background,
                 child: LoadingView(),
               ),
-            _buildTopOverlay(mapState, locationState, placesState),
+            _buildTopOverlay(mapState, locationState, placesState, visiblePlaces),
             _buildBottomOverlay(mapState, locationState),
           ],
         ),
@@ -213,7 +233,7 @@ class _MapViewState extends State<MapView>
   Widget _buildMap(
     MapState mapState,
     LocationState locationState,
-    PlacesState placesState,
+    List<Place> visiblePlaces,
   ) {
     final userLocation = locationState.userLocation;
 
@@ -240,10 +260,6 @@ class _MapViewState extends State<MapView>
           urlTemplate: AppConstants.osmTileUrl,
           userAgentPackageName: AppConstants.userAgentPackageName,
           maxNativeZoom: 19,
-          tileBuilder: (context, tileWidget, tile) => ColorFiltered(
-            colorFilter: const ColorFilter.mode(_tileTint, BlendMode.srcOver),
-            child: tileWidget,
-          ),
           errorTileCallback: (tile, error, stackTrace) =>
               context.read<MapCubit>().onTileError(),
         ),
@@ -261,7 +277,7 @@ class _MapViewState extends State<MapView>
           ),
         // المطاعم والكافيهات
         PlaceMarkersLayer(
-          places: placesState.places,
+          places: visiblePlaces,
           selectedPlaceId: mapState.selectedPlace?.id,
           onPlaceTap: context.read<MapCubit>().selectPlace,
         ),
@@ -273,6 +289,7 @@ class _MapViewState extends State<MapView>
     MapState mapState,
     LocationState locationState,
     PlacesState placesState,
+    List<Place> visiblePlaces,
   ) {
     final location = context.read<LocationCubit>();
     final banners = <Widget>[];
@@ -308,7 +325,7 @@ class _MapViewState extends State<MapView>
       banners.add(
         MapStatusBanner(
           icon: Icons.error_outline_rounded,
-          message: placesState.message ?? 'تعذّر تحميل الأماكن',
+          message: placesState.errorMessage ?? 'تعذّر تحميل الأماكن',
           actionLabel: 'إعادة المحاولة',
           onAction: context.read<PlacesCubit>().loadPlaces,
         ),
@@ -330,6 +347,20 @@ class _MapViewState extends State<MapView>
       );
     }
 
+    // في أماكن بس الفلاتر شالتها كلها
+    if (placesState.status == ViewStatus.success &&
+        placesState.places.isNotEmpty &&
+        visiblePlaces.isEmpty) {
+      banners.add(
+        MapStatusBanner(
+          icon: Icons.filter_alt_off_rounded,
+          message: 'ما في أماكن مطابقة للفلاتر المختارة',
+          actionLabel: 'مسح الفلاتر',
+          onAction: context.read<FiltersCubit>().clearFilters,
+        ),
+      );
+    }
+
     return Positioned(
       top: 0,
       left: 0,
@@ -340,9 +371,12 @@ class _MapViewState extends State<MapView>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: MapLegend(),
+              const Row(
+                children: [
+                  MapLegend(),
+                  Spacer(),
+                  FilterButton(),
+                ],
               ),
               for (final banner in banners) ...[
                 AppSpacing.gapSm,

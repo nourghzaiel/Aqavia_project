@@ -1,14 +1,17 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart';
+import 'package:hawalayk/core/model/menu_item.dart';
 import 'package:hawalayk/core/model/place.dart';
 import 'package:hawalayk/core/util/app_assets.dart';
 
 /// 👤 المسؤول: العضو 4 — الداتا + البحث + الفلاتر
-/// قراءة assets/mock/places.json وتحويلها لـ Place.
-/// ⚠️ نسخة مبدئية (تكفي لتشغيل الخريطة): العضو 4 بيكمّلها (المينيو، ملفات إضافية...).
+/// TODO:
+/// - قراءة assets/mock/places.json بـ rootBundle وتحويلها لـ Place و MenuItem
+/// - إنشاء ملفات JSON (أسماء، أنواع، وصف، صور، إحداثيات، تقييمات، حالة، منيو، خصائص)
 abstract class PlacesLocalDataSource {
   Future<List<Place>> getPlaces();
+  Future<List<MenuItem>> getMenuItems();
 }
 
 class PlacesLocalDataSourceImpl implements PlacesLocalDataSource {
@@ -16,10 +19,15 @@ class PlacesLocalDataSourceImpl implements PlacesLocalDataSource {
 
   @override
   Future<List<Place>> getPlaces() async {
-    final raw = await rootBundle.loadString(AppAssets.placesJson);
-    final list = jsonDecode(raw) as List<dynamic>;
-    return list
-        .map((e) => Place.fromJson(e as Map<String, dynamic>))
-        .toList(growable: false);
+    final text = await rootBundle.loadString(AppAssets.placesJson);
+    final list = (jsonDecode(text) as List).cast<Map<String, dynamic>>();
+    return list.map(Place.fromJson).toList();
+  }
+
+  @override
+  Future<List<MenuItem>> getMenuItems() async {
+    final text = await rootBundle.loadString(AppAssets.menuJson);
+    final list = (jsonDecode(text) as List).cast<Map<String, dynamic>>();
+    return list.map(MenuItem.fromJson).toList();
   }
 }

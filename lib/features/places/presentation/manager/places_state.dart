@@ -3,30 +3,28 @@ import 'package:hawalayk/core/model/place.dart';
 import 'package:hawalayk/core/util/view_status.dart';
 
 /// 👤 المسؤول: العضو 4 — الداتا + البحث + الفلاتر
-/// حالة الأماكن (الخريطة والبحث والتفاصيل كلهم بيقرؤوا منها).
+/// حالة الشاشة (ViewModel state). TODO: أضيفوا الحقول + copyWith
 class PlacesState extends Equatable {
   const PlacesState({
     this.status = ViewStatus.initial,
     this.places = const [],
-    this.message,
+    this.errorMessage,
   });
 
   final ViewStatus status;
   final List<Place> places;
-  final String? message;
+  final String? errorMessage;
 
   PlacesState copyWith({
     ViewStatus? status,
     List<Place>? places,
-    String? message,
-  }) {
-    return PlacesState(
-      status: status ?? this.status,
-      places: places ?? this.places,
-      message: message,
-    );
-  }
+    String? errorMessage,
+  }) => PlacesState(
+    status: status ?? this.status,
+    places: places ?? this.places,
+    errorMessage: errorMessage,
+  );
 
   @override
-  List<Object?> get props => [status, places, message];
+  List<Object?> get props => [status, places, errorMessage];
 }

@@ -5,6 +5,7 @@ import 'package:hawalayk/core/model/place.dart';
 import 'package:hawalayk/core/style/app_colors.dart';
 import 'package:hawalayk/core/style/app_icons.dart';
 import 'package:hawalayk/core/widget/place_pin.dart';
+import 'package:hawalayk/features/map/presentation/place_map_extension.dart';
 
 /// 👤 المسؤول: العضو 2 — الخريطة + موقع المستخدم
 /// تحويل الأماكن إلى MarkerLayer.

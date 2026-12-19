@@ -3,6 +3,7 @@ import 'package:latlong2/latlong.dart';
 
 import 'package:hawalayk/core/model/place.dart';
 import 'package:hawalayk/core/util/view_status.dart';
+import 'package:hawalayk/features/map/presentation/place_map_extension.dart';
 import 'map_state.dart';
 
 /// ViewModel (MVVM). 👤 المسؤول: العضو 2 — الخريطة + موقع المستخدم

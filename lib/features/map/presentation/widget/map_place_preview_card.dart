@@ -11,6 +11,7 @@ import 'package:hawalayk/core/widget/app_network_image.dart';
 import 'package:hawalayk/core/widget/info_chip.dart';
 import 'package:hawalayk/core/widget/primary_button.dart';
 import 'package:hawalayk/core/widget/rating_badge.dart';
+import 'package:hawalayk/features/map/presentation/place_map_extension.dart';
 
 /// 👤 المسؤول: العضو 2 — الخريطة + موقع المستخدم
 /// كرت المكان المحدد أسفل الخريطة (صورة، اسم، تقييم، حالة، مسافة، زر التفاصيل).
@@ -71,7 +72,7 @@ class MapPlacePreviewCard extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           InfoChip(
-                            label: place.type.label,
+                            label: place.typeLabel,
                             icon: place.isCafe
                                 ? AppIcons.cafe
                                 : AppIcons.restaurant,
