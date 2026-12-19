@@ -38,6 +38,7 @@ class SearchCubit extends Cubit<SearchState> {
       (failure) => emit(
         state.copyWith(
           status: ViewStatus.failure,
+          results: const [],
           errorMessage: failure.message,
         ),
       ),

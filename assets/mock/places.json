@@ -168,7 +168,7 @@
     "rating": 3.0,
     "description": "وجبات لذيذة في أجواء مرحبة.",
     "images": [
-      "https://plus.unsplash.com/premium_photo-1661962305366-0c62646fd249?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+      "https://images.unsplash.com/photo-1636405189493-181ecf851006?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     ],
     "status": "open",
     "familyFriendly": true,
@@ -199,7 +199,7 @@
     "rating": 4.0,
     "description": "أطباق محلية في أجواء مريحة.",
     "images": [
-      "https://plus.unsplash.com/premium_photo-1670984940156-c7f833fe8397?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+      "https://images.unsplash.com/photo-1729394405518-eaf2a0203aa7?q=80&w=1031&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     ],
     "status": "open",
     "familyFriendly": true,
@@ -295,7 +295,7 @@
     "rating": 5.0,
     "description": "مندي ومأكولات طازجة.",
     "images": [
-      "https://plus.unsplash.com/premium_photo-1670984940156-c7f833fe8397?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+      "https://images.unsplash.com/photo-1765021097487-6da56c1ce412?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     ],
     "status": "open",
     "familyFriendly": true,
@@ -422,7 +422,7 @@
     "rating": 4.2,
     "description": "أطباقنا سر تميزنا .",
     "images": [
-   "https://plus.unsplash.com/premium_photo-1670984940113-f3aa1cd1309a?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+   "https://images.unsplash.com/photo-1636405189493-181ecf851006?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     ],
     "status": "open",
     "familyFriendly": true,
@@ -479,7 +479,7 @@
   },
   {
     "id": "31",
-    "name": "أوهايو",
+    "name": "اوهايو",
     "type": "restaurant",
     "lat": 33.4926394,
     "lng": 36.2969324,
@@ -511,7 +511,7 @@
   },
   {
     "id": "33",
-    "name": " أهل المدينة",
+    "name": "أهل المدينة",
     "type": "restaurant",
     "lat": 33.4973562,
     "lng": 36.2796018,
@@ -550,7 +550,7 @@
     "rating": 4.5,
     "description": "أكلات غنية ومذاقات فريدة.",
     "images": [
-      "https://plus.unsplash.com/premium_photo-1670984940113-f3aa1cd1309a?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+      "https://images.unsplash.com/photo-1729394405518-eaf2a0203aa7?q=80&w=1031&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     ],
     "status": "open",
     "familyFriendly": true,
@@ -731,5 +731,324 @@
     "familyFriendly": true,
     "noHookah": false,
     "studyFriendly": true
+  },
+  {
+    "id": "47",
+    "name": "السراج",
+    "type": "restaurant",
+    "lat": 33.399203,
+    "lng": 36.452151,
+    "rating": 3.8,
+    "description": "اطباق شامية تقليدية بطابع بسيط.",
+    "images": [
+   "https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": true,
+    "noHookah": true,
+    "studyFriendly": false
+  },
+  {
+    "id": "48",
+    "name": "الفرات",
+    "type": "restaurant",
+    "lat": 33.3999216,
+    "lng": 36.446233,
+    "rating": 3.5,
+    "description": "مشاوي طازجة على الفحم.",
+    "images": [
+      "https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": true,
+    "noHookah": false,
+    "studyFriendly": false
+  },
+  {
+    "id": "49",
+    "name": "بردى",
+    "type": "restaurant",
+    "lat": 33.3949809,
+    "lng": 36.4507522,
+    "rating": 3.2,
+    "description": "وجبات شهية وجلسة مناسبة للاسر.",
+    "images": [
+    "https://images.unsplash.com/photo-1729394405518-eaf2a0203aa7?q=80&w=1031&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": true,
+    "noHookah": true,
+    "studyFriendly": true
+  },
+  {
+    "id": "50",
+    "name": "الوليمة",
+    "type": "restaurant",
+    "lat": 33.3957894,
+    "lng": 36.4475242,
+    "rating": 2.8,
+    "description": "موايد عامرة بالماكولات الشعبية.",
+    "images": [
+        "https://images.unsplash.com/photo-1648462908676-8305f0eff8e0?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "closed",
+    "familyFriendly": false,
+    "noHookah": false,
+    "studyFriendly": false
+  },
+  {
+    "id": "51",
+    "name": "الحارة",
+    "type": "restaurant",
+    "lat": 33.3974064,
+    "lng": 36.454303,
+    "rating": 3.6,
+    "description": "وجبات سريعة بنكهة حارتنا.",
+    "images": [
+      "https://images.unsplash.com/photo-1682778418768-16081e4470a1?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": false,
+    "noHookah": true,
+    "studyFriendly": false
+  },
+  {
+    "id": "52",
+    "name": "الضيعة",
+    "type": "restaurant",
+    "lat": 33.397047,
+    "lng": 36.4449418,
+    "rating": 3.0,
+    "description": "ماكولات ريفية ومعجنات ساخنة.",
+    "images": [
+  "https://images.unsplash.com/photo-1770739538932-433941c1267e?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": true,
+    "noHookah": false,
+    "studyFriendly": false
+  },
+  {
+    "id": "53",
+    "name": "رواق",
+    "type": "cafe",
+    "lat": 33.4024369,
+    "lng": 36.4503218,
+    "rating": 3.9,
+    "description": "قهوة مختصة وجلسة هادية للدراسة.",
+    "images": [
+         "https://images.unsplash.com/photo-1648462908676-8305f0eff8e0?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": false,
+    "noHookah": true,
+    "studyFriendly": true
+  },
+  {
+    "id": "54",
+    "name": "غيمة",
+    "type": "cafe",
+    "lat": 33.4015386,
+    "lng": 36.448385,
+    "rating": 3.4,
+    "description": "مشروبات باردة وحلويات لطيفة.",
+    "images": [
+      "https://images.unsplash.com/photo-1648462908676-8305f0eff8e0?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": true,
+    "noHookah": true,
+    "studyFriendly": false
+  },
+  {
+    "id": "55",
+    "name": "سكون",
+    "type": "cafe",
+    "lat": 33.4008199,
+    "lng": 36.4550562,
+    "rating": 3.7,
+    "description": "مكان مريح للدراسة والعمل.",
+    "images": [
+  "https://images.unsplash.com/photo-1682778418768-16081e4470a1?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "closed",
+    "familyFriendly": false,
+    "noHookah": true,
+    "studyFriendly": true
+  },
+  {
+    "id": "56",
+    "name": "فنجان",
+    "type": "cafe",
+    "lat": 33.3945318,
+    "lng": 36.4442962,
+    "rating": 2.5,
+    "description": "قهوة وشاي بسعر مناسب.",
+    "images": [
+   "https://images.unsplash.com/photo-1729394405518-eaf2a0203aa7?q=80&w=1031&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": false,
+    "noHookah": false,
+    "studyFriendly": false
+  },
+  {
+    "id": "57",
+    "name": "الياسمين",
+    "type": "restaurant",
+    "lat": 33.5354825,
+    "lng": 36.1930945,
+    "rating": 3.9,
+    "description": "ماكولات دمشقية وجلسة مناسبة للاسر.",
+    "images": [
+      "https://images.unsplash.com/photo-1608816042754-d69cb2271bea?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": true,
+    "noHookah": true,
+    "studyFriendly": false
+  },
+  {
+    "id": "58",
+    "name": "الدار",
+    "type": "restaurant",
+    "lat": 33.5323384,
+    "lng": 36.1993451,
+    "rating": 3.3,
+    "description": "اطباق منزلية ومشروبات طازجة.",
+    "images": [
+        "https://images.unsplash.com/photo-1770739538932-433941c1267e?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"],
+    "status": "open",
+    "familyFriendly": true,
+    "noHookah": false,
+    "studyFriendly": true
+  },
+  {
+    "id": "59",
+    "name": "المايدة",
+    "type": "restaurant",
+    "lat": 33.5303621,
+    "lng": 36.1948188,
+    "rating": 2.9,
+    "description": "وجبات متنوعة تناسب الجميع.",
+    "images": [
+        "https://images.unsplash.com/photo-1648462908676-8305f0eff8e0?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": true,
+    "noHookah": true,
+    "studyFriendly": false
+  },
+  {
+    "id": "60",
+    "name": "الجوري",
+    "type": "restaurant",
+    "lat": 33.5364706,
+    "lng": 36.2006383,
+    "rating": 3.7,
+    "description": "مشاوي وسلطات طازجة.",
+    "images": [
+      "https://images.unsplash.com/photo-1729394405518-eaf2a0203aa7?q=80&w=1031&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "closed",
+    "familyFriendly": false,
+    "noHookah": false,
+    "studyFriendly": false
+  },
+  {
+    "id": "61",
+    "name": "سفرة",
+    "type": "restaurant",
+    "lat": 33.5327875,
+    "lng": 36.1912624,
+    "rating": 3.1,
+    "description": "اكلات شعبية وفطور صباحي.",
+    "images": [
+     "https://images.unsplash.com/photo-1608816042754-d69cb2271bea?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": true,
+    "noHookah": false,
+    "studyFriendly": true
+  },
+  {
+    "id": "62",
+    "name": "الواحة",
+    "type": "cafe",
+    "lat": 33.5379977,
+    "lng": 36.1977285,
+    "rating": 3.8,
+    "description": "جلسات لطيفة ومشروبات منعشة.",
+    "images": [
+        "https://images.unsplash.com/photo-1648462908676-8305f0eff8e0?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": true,
+    "noHookah": true,
+    "studyFriendly": true
+  },
+  {
+    "id": "63",
+    "name": "ركن",
+    "type": "cafe",
+    "lat": 33.5370994,
+    "lng": 36.1920168,
+    "rating": 3.6,
+    "description": "قهوة وحلويات في ركن مريح.",
+    "images": [
+     "https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": false,
+    "noHookah": false,
+    "studyFriendly": true
+  },
+  {
+    "id": "64",
+    "name": "هيل",
+    "type": "cafe",
+    "lat": 33.533596,
+    "lng": 36.201716,
+    "rating": 3.2,
+    "description": "قهوة عربية بنكهة الهيل.",
+    "images": [
+      "https://images.unsplash.com/photo-1608816042754-d69cb2271bea?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": true,
+    "noHookah": false,
+    "studyFriendly": false
+  },
+  {
+    "id": "65",
+    "name": "نسمة",
+    "type": "cafe",
+    "lat": 33.5318892,
+    "lng": 36.1954654,
+    "rating": 3.5,
+    "description": "مشروبات وحلويات وجلسة للدراسة.",
+    "images": [
+      "https://images.unsplash.com/photo-1729394405518-eaf2a0203aa7?q=80&w=1031&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "open",
+    "familyFriendly": false,
+    "noHookah": true,
+    "studyFriendly": true
+  },
+  {
+    "id": "66",
+    "name": "وردة",
+    "type": "cafe",
+    "lat": 33.5302723,
+    "lng": 36.198914,
+    "rating": 2.7,
+    "description": "كافيه صغير لجلسات الرفاق.",
+    "images": [
+      "https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ],
+    "status": "closed",
+    "familyFriendly": false,
+    "noHookah": false,
+    "studyFriendly": false
   }
 ]
