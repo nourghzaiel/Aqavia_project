@@ -38,6 +38,14 @@ class _FiltersSheetState extends State<FiltersSheet> {
     (4.5, '4.5+'),
   ];
 
+  /// خيارات المسافة من موقع المستخدم: (أقصى مسافة بالكم، النص). null = الكل
+  static const _distanceOptions = <(double?, String)>[
+    (null, 'الكل'),
+    (1.0, 'أقل من 1 كم'),
+    (2.0, 'أقل من 2 كم'),
+    (3.0, 'أقل من 3 كم'),
+  ];
+
   /// مسودة الاختيار: لا تؤثر على الخريطة إلا عند الضغط على "تطبيق"
   late PlaceFilter _draft;
 
@@ -125,11 +133,24 @@ class _FiltersSheetState extends State<FiltersSheet> {
               ],
             ),
 
-            // TODO(العضو 2): عنصر اختيار فلتر المسافة هنا، مثلاً
-            // _section('المسافة') ثم خيارات بنفس شكل خيارات التقييم أعلاه
-            // (اقتراح: أقل من 1 كم، أقل من 2 كم، أقل من 3 كم).
-            // المسودة اسمها _draft، وتغييرها بـ _set(_draft.copyWith(...))
-            // بعد إضافة حقل المسافة في PlaceFilter.
+            _section('المسافة'),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              children: [
+                for (final (value, label) in _distanceOptions)
+                  InfoChip(
+                    label: label,
+                    icon: value == null ? null : AppIcons.pin,
+                    selected: _draft.maxDistanceKm == value,
+                    onTap: () => _set(
+                      value == null
+                          ? _draft.copyWith(clearMaxDistance: true)
+                          : _draft.copyWith(maxDistanceKm: value),
+                    ),
+                  ),
+              ],
+            ),
             _section('خصائص المكان'),
             Wrap(
               spacing: AppSpacing.sm,

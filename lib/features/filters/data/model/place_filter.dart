@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:hawalayk/core/func/distance_helper.dart';
 import 'package:hawalayk/core/model/place.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -19,6 +20,7 @@ class PlaceFilter extends Equatable {
     this.familyFriendly = false,
     this.noHookah = false,
     this.studyFriendly = false,
+    this.maxDistanceKm,
   });
 
   final PlaceType? type;
@@ -31,14 +33,10 @@ class PlaceFilter extends Equatable {
 
   final bool studyFriendly;
 
-  // TODO(العضو 2): اضف فلتر المسافة
+  /// أقصى مسافة (كم) من موقع المستخدم. null = بدون فلتر مسافة.
+  /// إذا موقع المستخدم غير معروف بنتجاهل هالفلتر (ما بنخفي كل الأماكن).
+  final double? maxDistanceKm;
 
-  //   أضف الحقل الخاص بالمسافة في الاماكن الصحيحة .
-  // أضفه إلى:  constructor، copyWith، props، activeCount
-  //
-  //   طبّق شرطه داخل matches().
-
-  //
   // ملاحظة: matches/apply فيهما باراميتر اختياري userLocation
   // في حال الحاجةاليه. وإذا غيّرت توقيع
   // matches/apply فأعلم الفريق، لأن غيرك قد يستدعيهما.
@@ -51,6 +49,7 @@ class PlaceFilter extends Equatable {
     familyFriendly,
     noHookah,
     studyFriendly,
+    maxDistanceKm != null,
   ].where((active) => active).length;
 
   bool get isActive => activeCount > 0;
@@ -62,12 +61,17 @@ class PlaceFilter extends Equatable {
     bool? familyFriendly,
     bool? noHookah,
     bool? studyFriendly,
+    double? maxDistanceKm,
+    bool clearMaxDistance = false,
   }) => PlaceFilter(
     type: clearType ? null : (type ?? this.type),
     minRating: minRating ?? this.minRating,
     familyFriendly: familyFriendly ?? this.familyFriendly,
     noHookah: noHookah ?? this.noHookah,
     studyFriendly: studyFriendly ?? this.studyFriendly,
+    maxDistanceKm: clearMaxDistance
+        ? null
+        : (maxDistanceKm ?? this.maxDistanceKm),
   );
 
   /// هل يطابق هذا المكان كل الفلاتر المفعّلة؟
@@ -77,7 +81,14 @@ class PlaceFilter extends Equatable {
       place.rating >= minRating &&
       (!familyFriendly || place.familyFriendly) &&
       (!noHookah || place.noHookah) &&
-      (!studyFriendly || place.studyFriendly);
+      (!studyFriendly || place.studyFriendly) &&
+      _withinDistance(place, userLocation);
+
+  bool _withinDistance(Place place, LatLng? userLocation) {
+    final max = maxDistanceKm;
+    if (max == null || userLocation == null) return true;
+    return distanceInKm(userLocation, LatLng(place.lat, place.lng)) <= max;
+  }
 
   /// يرجّع الأماكن المطابقة للفلاتر فقط )ة).
   List<Place> apply(List<Place> places, {LatLng? userLocation}) => places
@@ -91,5 +102,6 @@ class PlaceFilter extends Equatable {
     familyFriendly,
     noHookah,
     studyFriendly,
+    maxDistanceKm,
   ];
 }

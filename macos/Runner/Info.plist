@@ -28,5 +28,9 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>نستخدم موقعك لعرض المطاعم والكافيهات القريبة منك على الخريطة.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>نستخدم موقعك لعرض المطاعم والكافيهات القريبة منك على الخريطة.</string>
 </dict>
 </plist>

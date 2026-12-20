@@ -23,8 +23,6 @@ class FiltersCubit extends Cubit<FiltersState> {
     emit(state.copyWith(filter: const PlaceFilter()));
   }
 
-  // TODO(العضو 2): ربط الفلاتر بالخريطة اتفاق(تحديث Markers):
-  // يجب الاتفاق لان
-  //  1) الأماكن من PlacesCubit.state.places، والفلاتر من
-  //     FiltersCubit.state.filter. الخريطة تعيد الرسم عند تغيّر أحدهما
+  // ✅ (العضو 2) الخريطة مربوطة: MapView بتقرأ PlacesCubit.state.places و
+  //    FiltersCubit.state.filter وبتطبّق filter.apply(...) وبتعيد الرسم عند تغيّر أحدهما.
 }
