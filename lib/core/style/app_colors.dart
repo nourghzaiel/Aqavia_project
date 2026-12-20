@@ -31,4 +31,7 @@ abstract class AppColors {
   // ألوان الماركرز على الخريطة
   static const Color cafePin = primary;
   static const Color restaurantPin = gold;
+
+  /// نقطة موقع المستخدم (أزرق مميز عن دبابيس الكافيهات والمطاعم)
+  static const Color userLocation = Color(0xFF2F80ED);
 }

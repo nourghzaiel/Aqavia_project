@@ -19,7 +19,7 @@ abstract class AppConstants {
   static const String osrmBaseUrl = 'https://router.project-osrm.org/route/v1/driving';
 
   // ---- الخريطة ----
-  // TODO(العضو 2): غيّروا المركز الافتراضي لمدينتكم (حالياً دمشق)
+  // المركز الافتراضي (دمشق) = وسط بيانات الأماكن. الخريطة بتروح لموقع المستخدم أول ما يتحدد.
   static const LatLng defaultCenter = LatLng(33.5138, 36.2765);
   static const double defaultZoom = 14.5;
   static const double minZoom = 3;
