@@ -1,0 +1,130 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import 'package:hawalayk/core/di/injection_container.dart';
+import 'package:hawalayk/core/util/app_routes.dart';
+import 'package:hawalayk/features/auth/presentation/view/login_view.dart';
+import 'package:hawalayk/features/auth/presentation/view/register_view.dart';
+import 'package:hawalayk/features/booking/presentation/manager/booking_cubit.dart';
+import 'package:hawalayk/features/booking/presentation/manager/payment_cubit.dart';
+import 'package:hawalayk/features/booking/presentation/view/booking_confirmation_view.dart';
+import 'package:hawalayk/features/booking/presentation/view/booking_view.dart';
+import 'package:hawalayk/features/booking/presentation/view/payment_view.dart';
+import 'package:hawalayk/features/favorites/presentation/view/favorites_view.dart';
+import 'package:hawalayk/features/map/presentation/view/map_view.dart';
+import 'package:hawalayk/features/menu/presentation/manager/menu_cubit.dart';
+import 'package:hawalayk/features/menu/presentation/view/menu_view.dart';
+import 'package:hawalayk/features/place_details/presentation/manager/place_details_cubit.dart';
+import 'package:hawalayk/features/place_details/presentation/view/place_details_view.dart';
+import 'package:hawalayk/features/profile/presentation/view/edit_profile_view.dart';
+import 'package:hawalayk/features/profile/presentation/view/profile_view.dart';
+import 'package:hawalayk/features/search/presentation/view/search_view.dart';
+import 'package:hawalayk/features/shell/presentation/view/main_shell.dart';
+import 'package:hawalayk/features/splash/presentation/view/splash_view.dart';
+import 'package:hawalayk/features/profile/presentation/view/payments_history_view.dart';
+import 'package:hawalayk/features/profile/presentation/view/active_bookings_view.dart';
+/// 🧭 كل التنقل بالتطبيق من هون.
+///
+/// قواعد:
+///  - المسارات بـ AppRoutes (ما في نصوص مسارات داخل الشاشات).
+///  - الـ Cubit الخاص بشاشة وحدة (PlaceDetails/Menu/Booking/Payment) بيتعمل هون
+///    بـ BlocProvider وبيتسكّر لحاله لما تطلع من الشاشة.
+///  - الـ Cubits العامة (Auth, Places, Map, Favorites...) موفّرة بـ app.dart.
+///
+/// TODO(العضو 5): redirect حسب حالة تسجيل الدخول (AuthCubit).
+/// TODO(العضو 1): تمرير بيانات الحجز من BookingView لـ PaymentView (state.extra).
+abstract class AppRouter {
+  static final GoRouter router = GoRouter(
+    initialLocation: AppRoutes.splash,
+    routes: [
+      GoRoute(
+        path: AppRoutes.splash,
+        builder: (context, state) => const SplashView(),
+      ),
+      GoRoute(
+        path: AppRoutes.login,
+        builder: (context, state) => const LoginView(),
+      ),
+      GoRoute(
+        path: AppRoutes.register,
+        builder: (context, state) => const RegisterView(),
+      ),
+
+      // ---- التابات الرئيسية ----
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) =>
+            MainShell(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(routes: [
+            GoRoute(path: AppRoutes.map, builder: (context, state) => const MapView()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: AppRoutes.search, builder: (context, state) => const SearchView()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: AppRoutes.favorites, builder: (context, state) => const FavoritesView()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: AppRoutes.profile,
+              builder: (context, state) => const ProfileView(),
+              routes: [
+                GoRoute(
+                path: 'payments',
+                builder: (context, state) => const PaymentsHistoryView(),
+                ),
+                GoRoute(
+                path: 'bookings',
+                 builder: (context, state) => const ActiveBookingsView(),
+                 ),
+                GoRoute(
+                  path: 'edit',
+                  builder: (context, state) => const EditProfileView(),
+                ),
+              ],
+            ),
+          ]),
+        ],
+      ),
+
+      // ---- تفاصيل المكان + المينيو + الحجز + الدفع ----
+      GoRoute(
+        path: '/place/:id',
+        builder: (context, state) => BlocProvider(
+          create: (_) => sl<PlaceDetailsCubit>(),
+          child: PlaceDetailsView(placeId: state.pathParameters['id']!),
+        ),
+        routes: [
+          GoRoute(
+            path: 'menu',
+            builder: (context, state) => BlocProvider(
+              create: (_) => sl<MenuCubit>(),
+              child: MenuView(placeId: state.pathParameters['id']!),
+            ),
+          ),
+          GoRoute(
+            path: 'booking',
+            builder: (context, state) => BlocProvider(
+              create: (_) => sl<BookingCubit>(),
+              child: BookingView(placeId: state.pathParameters['id']!),
+            ),
+          ),
+          GoRoute(
+            path: 'payment',
+            builder: (context, state) => BlocProvider(
+              create: (_) => sl<PaymentCubit>(),
+              child: PaymentView(placeId: state.pathParameters['id']!),
+            ),
+          ),
+        ],
+      ),
+
+      GoRoute(
+        path: '/booking-confirmation/:bookingId',
+        builder: (context, state) => BookingConfirmationView(
+          bookingId: state.pathParameters['bookingId']!,
+        ),
+      ),
+    ],
+  );
+}
