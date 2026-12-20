@@ -1,7 +1,22 @@
-/// 👤 المسؤول: العضو 5 — تسجيل الدخول + المفضلة + البروفايل
-/// الـ Repository يلي بتتعامل معو الـ Cubits (ما بتحكي مع الـ data source مباشرة).
-/// TODO:
-/// - تسجيل دخول تجريبي، إنشاء حساب تجريبي، تسجيل خروج، تعديل بيانات المستخدم
+import 'package:hawalayk/core/model/user.dart';
+
 abstract class AuthRepository {
-  // TODO: عرّفوا العمليات (يفضّل ترجّعوا Result<T> من core/error/result.dart)
+  Future<User> login(String email);
+  Future<User> register(String name, String email, String phone);
+  User? getCurrentUser();
+  bool isLoggedIn();
+  Future<void> logout();
+
+  /// تعديل بيانات المستخدم الحالي وبترجّع المستخدم المحدّث
+  Future<User> updateProfile({
+    required String name,
+    required String email,
+    required String phone,
+  });
+
+  /// مسار صورة الملف الشخصي للمستخدم الحالي (null إذا ما في)
+  String? getAvatarPath();
+
+  /// بتنسخ الصورة لمجلد التطبيق وبترجّع المسار الجديد
+  Future<String> setAvatar(String sourcePath);
 }

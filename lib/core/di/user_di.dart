@@ -26,8 +26,8 @@ void registerUserDependencies() {
   sl.registerLazySingleton<FavoritesRepository>(() => FavoritesRepositoryImpl(sl()));
   sl.registerLazySingleton<FavoritesCubit>(() => FavoritesCubit(sl()));
 
-  // البروفايل (بيعتمد على AuthRepository + BookingsRepository تبع العضو 1)
-  sl.registerLazySingleton<ProfileCubit>(() => ProfileCubit(sl(), sl()));
+  // البروفايل (بيعتمد على AuthRepository + BookingsRepository تبع العضو 1 + FavoritesRepository)
+  sl.registerLazySingleton<ProfileCubit>(() => ProfileCubit(sl(), sl(), sl()));
 
   // الإشعارات
   sl.registerLazySingleton<NotificationService>(() => NotificationServiceImpl());

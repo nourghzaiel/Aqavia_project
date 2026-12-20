@@ -1,15 +1,20 @@
+import 'package:hawalayk/core/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// 👤 المسؤول: العضو 5 — تسجيل الدخول + المفضلة + البروفايل
 /// TODO:
-/// - حفظ ids المفضلة بمفتاح StorageKeys.favoriteIds
+/// - إضافة/حذف id (toggle) بمفتاح StorageKeys.favoriteIds
 abstract class FavoritesLocalDataSource {
-  // TODO: عرّفوا العمليات المطلوبة هون
+  /// ids الأماكن المفضلة المحفوظة محلياً
+  List<String> getFavoriteIds();
 }
 
 class FavoritesLocalDataSourceImpl implements FavoritesLocalDataSource {
   FavoritesLocalDataSourceImpl(this._prefs);
 
-  // ignore: unused_field
   final SharedPreferences _prefs;
+
+  @override
+  List<String> getFavoriteIds() =>
+      _prefs.getStringList(StorageKeys.favoriteIds) ?? const <String>[];
 }
