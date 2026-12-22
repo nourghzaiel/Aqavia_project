@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hawalayk/core/model/booking.dart';
 import 'package:hawalayk/core/util/view_status.dart';
 import 'package:hawalayk/features/auth/data/Repository/auth_repository.dart';
 import 'package:hawalayk/features/booking/data/Repository/bookings_repository.dart';
@@ -14,7 +15,6 @@ class ProfileCubit extends Cubit<ProfileState> {
       : super(const ProfileState());
 
   final AuthRepository _auth;
-  // ignore: unused_field
   final BookingsRepository _bookings;
   final FavoritesRepository _favorites;
 
@@ -25,12 +25,21 @@ class ProfileCubit extends Cubit<ProfileState> {
       final user = _auth.getCurrentUser();
       final favorites = _favorites.getFavoriteIds().length;
 
-      // TODO(العضو 1): لما يجهز BookingsRepository:
-      //   bookingsCount = عدد الحجوزات، seatsCount = مجموع guests
+      // الحجوزات النشطة للمستخدم الحالي (من BookingsRepository تبع العضو 1):
+      // مؤكدة وما فات وقتها. المقاعد = مجموع عدد الأشخاص.
+      final bookings = user == null
+          ? <Booking>[]
+          : _bookings.getBookings(user.id).fold<List<Booking>>(
+              (_) => <Booking>[],
+              (all) => all.where((b) => b.isActive).toList(),
+            );
+
       emit(state.copyWith(
         status: ViewStatus.success,
         user: user,
         favoritesCount: favorites,
+        bookingsCount: bookings.length,
+        seatsCount: bookings.fold<int>(0, (sum, b) => sum + b.guests),
         avatarPath: _auth.getAvatarPath(),
       ));
     } catch (_) {

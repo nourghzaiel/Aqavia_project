@@ -4,6 +4,7 @@ import 'package:hawalayk/features/booking/data/data_source/bookings_local_data_s
 import 'package:hawalayk/features/booking/data/Repository/bookings_repository.dart';
 import 'package:hawalayk/features/booking/data/RepositoryImplementation/bookings_repository_impl.dart';
 import 'package:hawalayk/features/booking/presentation/manager/booking_cubit.dart';
+import 'package:hawalayk/features/booking/presentation/manager/booking_confirmation_cubit.dart';
 import 'package:hawalayk/features/booking/presentation/manager/payment_cubit.dart';
 import 'package:hawalayk/core/di/injection_container.dart';
 
@@ -20,6 +21,7 @@ void registerDetailsBookingDependencies() {
   // الحجز (محلياً)
   sl.registerLazySingleton<BookingsLocalDataSource>(() => BookingsLocalDataSourceImpl(sl()));
   sl.registerLazySingleton<BookingsRepository>(() => BookingsRepositoryImpl(sl()));
-  sl.registerFactory<BookingCubit>(() => BookingCubit(sl()));
-  sl.registerFactory<PaymentCubit>(() => PaymentCubit(sl()));
+  sl.registerFactory<BookingCubit>(() => BookingCubit(sl())); //                   PlacesRepository
+  sl.registerFactory<PaymentCubit>(() => PaymentCubit(sl(), sl())); //             BookingsRepository + AuthRepository
+  sl.registerFactory<BookingConfirmationCubit>(() => BookingConfirmationCubit(sl()));
 }

@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'details_booking_di.dart';
 import 'map_di.dart';
+import 'onboarding_di.dart';
 import 'places_di.dart';
 import 'route_di.dart';
 import 'user_di.dart';
@@ -25,4 +26,5 @@ Future<void> setupDependencies() async {
   registerMapDependencies(); //            العضو 2
   registerRouteDependencies(); //          العضو 3
   registerUserDependencies(); //           العضو 5
+  registerOnboardingDependencies(); //     العضو 1 (سبلاش + تعريف)
 }
