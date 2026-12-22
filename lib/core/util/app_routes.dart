@@ -3,6 +3,7 @@
 abstract class AppRoutes {
   // بداية التطبيق
   static const String splash = '/splash';
+  static const String onboarding = '/onboarding';
   static const String login = '/login';
   static const String register = '/register';
 
@@ -16,6 +17,11 @@ abstract class AppRoutes {
   static const String editProfile = '/profile/edit';
   static const String paymentsHistory = '/profile/payments';
   static const String activeBookings = '/profile/bookings';
+
+  // أنماط المسارات (للـ Router فقط). الباراميترات: :id / :bookingId
+  static const String placeDetailsPattern = '/place/:id';
+  static const String bookingConfirmationPattern =
+      '/booking-confirmation/:bookingId';
 
   // تفاصيل مكان
   static String placeDetails(String placeId) => '/place/$placeId';

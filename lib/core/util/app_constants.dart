@@ -30,6 +30,29 @@ abstract class AppConstants {
 
   // ---- مدد عامة ----
   static const Duration splashDuration = Duration(seconds: 2);
+
+  // ---- العملة والحجز ----
+  /// العملة المعروضة بجانب كل سعر (المنيو + العربون)
+  static const String currency = 'ل.س';
+
+  /// العربون = مبلغ ثابت لكل شخص (محاكاة، ما في دفع حقيقي)
+  static const double depositPerGuest = 50;
+
+  static const int minGuests = 1;
+  static const int maxGuests = 12;
+
+  /// عدد الأيام الجاية يلي بيقدر المستخدم يحجز فيها (بدءاً من اليوم)
+  static const int bookingDaysAhead = 14;
+
+  /// ساعات الحجز المتاحة (كل ساعة): من 12:00 لـ 23:00
+  static const int bookingFirstHour = 12;
+  static const int bookingLastHour = 23;
+
+  /// أقل مدة بين "هلأ" ووقت الحجز (حتى ما يحجز على وقت قرّب)
+  static const Duration bookingLeadTime = Duration(minutes: 30);
+
+  /// مدة محاكاة معالجة الدفع
+  static const Duration paymentProcessingDuration = Duration(seconds: 2);
 }
 
 /// مفاتيح التخزين المحلي (SharedPreferences). كل مفتاح بمكان واحد
@@ -39,4 +62,5 @@ abstract class StorageKeys {
   static const String currentUser = 'current_user';
   static const String favoriteIds = 'favorite_place_ids';
   static const String bookings = 'bookings';
+  static const String onboardingSeen = 'onboarding_seen';
 }
