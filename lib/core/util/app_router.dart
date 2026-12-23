@@ -20,7 +20,7 @@ import 'package:hawalayk/features/place_details/presentation/manager/place_detai
 import 'package:hawalayk/features/place_details/presentation/view/place_details_view.dart';
 import 'package:hawalayk/features/profile/presentation/view/edit_profile_view.dart';
 import 'package:hawalayk/features/profile/presentation/view/profile_view.dart';
-import 'package:hawalayk/features/search/presentation/view/search_view.dart';
+
 import 'package:hawalayk/features/shell/presentation/view/main_shell.dart';
 import 'package:hawalayk/features/onboarding/presentation/manager/onboarding_cubit.dart';
 import 'package:hawalayk/features/onboarding/presentation/view/onboarding_view.dart';
@@ -28,6 +28,7 @@ import 'package:hawalayk/features/splash/presentation/manager/splash_cubit.dart'
 import 'package:hawalayk/features/splash/presentation/view/splash_view.dart';
 import 'package:hawalayk/features/profile/presentation/view/payments_history_view.dart';
 import 'package:hawalayk/features/profile/presentation/view/active_bookings_view.dart';
+
 /// 🧭 كل التنقل بالتطبيق من هون.
 ///
 /// قواعد:
@@ -70,35 +71,45 @@ abstract class AppRouter {
         builder: (context, state, navigationShell) =>
             MainShell(navigationShell: navigationShell),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(path: AppRoutes.map, builder: (context, state) => const MapView()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: AppRoutes.search, builder: (context, state) => const SearchView()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: AppRoutes.favorites, builder: (context, state) => const FavoritesView()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: AppRoutes.profile,
-              builder: (context, state) => const ProfileView(),
-              routes: [
-                GoRoute(
-                path: 'payments',
-                builder: (context, state) => const PaymentsHistoryView(),
-                ),
-                GoRoute(
-                path: 'bookings',
-                 builder: (context, state) => const ActiveBookingsView(),
-                 ),
-                GoRoute(
-                  path: 'edit',
-                  builder: (context, state) => const EditProfileView(),
-                ),
-              ],
-            ),
-          ]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.map,
+                builder: (context, state) => const MapView(),
+              ),
+            ],
+          ),
+
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.favorites,
+                builder: (context, state) => const FavoritesView(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.profile,
+                builder: (context, state) => const ProfileView(),
+                routes: [
+                  GoRoute(
+                    path: 'payments',
+                    builder: (context, state) => const PaymentsHistoryView(),
+                  ),
+                  GoRoute(
+                    path: 'bookings',
+                    builder: (context, state) => const ActiveBookingsView(),
+                  ),
+                  GoRoute(
+                    path: 'edit',
+                    builder: (context, state) => const EditProfileView(),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
 

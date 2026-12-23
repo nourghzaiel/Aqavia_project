@@ -33,6 +33,7 @@ import 'package:hawalayk/features/map/presentation/widget/recenter_button.dart';
 import 'package:hawalayk/features/map/presentation/widget/user_location_marker.dart';
 import 'package:hawalayk/features/places/presentation/manager/places_cubit.dart';
 import 'package:hawalayk/features/places/presentation/manager/places_state.dart';
+import 'package:hawalayk/features/search/presentation/view/search_view.dart';
 
 /// 👤 المسؤول: العضو 2 — الخريطة + موقع المستخدم
 /// تاب الخريطة بالشريط السفلي: خريطة OSM تفاعلية بتعرض موقع المستخدم
@@ -222,7 +223,12 @@ class _MapViewState extends State<MapView>
                 color: AppColors.background,
                 child: LoadingView(),
               ),
-            _buildTopOverlay(mapState, locationState, placesState, visiblePlaces),
+            _buildTopOverlay(
+              mapState,
+              locationState,
+              placesState,
+              visiblePlaces,
+            ),
             _buildBottomOverlay(mapState, locationState),
           ],
         ),
@@ -308,14 +314,15 @@ class _MapViewState extends State<MapView>
     if (locationState.hasIssue) {
       final needsSettings =
           locationState.issue == LocationIssue.serviceDisabled ||
-              locationState.issue == LocationIssue.permissionDeniedForever;
+          locationState.issue == LocationIssue.permissionDeniedForever;
       banners.add(
         MapStatusBanner(
           icon: Icons.location_off_rounded,
           message: locationState.message ?? 'تعذّر تحديد موقعك',
           actionLabel: needsSettings ? 'فتح الإعدادات' : 'إعادة المحاولة',
-          onAction:
-              needsSettings ? location.openSettings : location.fetchLocation,
+          onAction: needsSettings
+              ? location.openSettings
+              : location.fetchLocation,
           onClose: location.dismissIssue,
         ),
       );
@@ -371,17 +378,24 @@ class _MapViewState extends State<MapView>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Row(
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  MapLegend(),
-                  Spacer(),
-                  FilterButton(),
+                  Expanded(
+                    child: SearchView(
+                      onPlaceSelected: context.read<MapCubit>().selectPlace,
+                    ),
+                  ),
+                  AppSpacing.gapSm,
+                  const FilterButton(),
                 ],
               ),
-              for (final banner in banners) ...[
-                AppSpacing.gapSm,
-                banner,
-              ],
+              AppSpacing.gapSm,
+              const Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: MapLegend(),
+              ),
+              for (final banner in banners) ...[AppSpacing.gapSm, banner],
             ],
           ),
         ),
@@ -416,8 +430,9 @@ class _MapViewState extends State<MapView>
           if (selected != null) ...[
             MapPlacePreviewCard(
               place: selected,
-              distanceKm:
-                  user == null ? null : distanceInKm(user, selected.position),
+              distanceKm: user == null
+                  ? null
+                  : distanceInKm(user, selected.position),
               onClose: context.read<MapCubit>().clearSelection,
               onOpenDetails: () => _openDetails(selected),
             ),
