@@ -243,7 +243,7 @@ class _PlaceCardArt extends StatelessWidget {
             children: [
               Expanded(child: _ActionTile(icon: AppIcons.calendar, label: 'احجز طاولة')),
               SizedBox(width: 10),
-              Expanded(child: _ActionTile(icon: AppIcons.menuBook, label: 'عرض المينيو')),
+              Expanded(child: _ActionTile(icon: AppIcons.menuBook, label: 'عرض المنيو')),
             ],
           ),
         ],
@@ -386,7 +386,7 @@ class _FeaturesArt extends StatelessWidget {
         _FeatureTile(icon: AppIcons.pin, title: 'خريطة تفاعلية', subtitle: 'للمطاعم والكافيهات'),
         _FeatureTile(icon: AppIcons.calendar, title: 'حجز طاولة', subtitle: 'مع دفع عربون بسيط'),
         _FeatureTile(icon: AppIcons.star, title: 'تقييمات حقيقية', subtitle: 'من المستخدمين'),
-        _FeatureTile(icon: AppIcons.menuBook, title: 'عرض المينيو', subtitle: 'والأسعار'),
+        _FeatureTile(icon: AppIcons.menuBook, title: 'عرض المنيو', subtitle: 'والأسعار'),
       ],
     );
   }

@@ -69,6 +69,7 @@ class PaymentCubit extends Cubit<PaymentState> {
       guests: draft.guests,
       depositAmount: draft.depositAmount,
       createdAt: now,
+      transactionId: transactionId.trim(),
     );
 
     final result = await _bookings.addBooking(booking);

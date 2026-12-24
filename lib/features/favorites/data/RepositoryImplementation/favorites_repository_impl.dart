@@ -8,4 +8,7 @@ class FavoritesRepositoryImpl implements FavoritesRepository {
 
   @override
   List<String> getFavoriteIds() => _dataSource.getFavoriteIds();
+
+  @override
+  Future<List<String>> toggle(String placeId) => _dataSource.toggle(placeId);
 }

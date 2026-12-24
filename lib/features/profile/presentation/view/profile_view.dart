@@ -23,9 +23,10 @@ class ProfileView extends StatefulWidget {
 
 class _ProfileViewState extends State<ProfileView> {
   @override
-  void initState() {
-    super.initState();
-    context.read<ProfileCubit>().load();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // بتتحدث الأرقام كل ما رجعت الشاشة ظاهرة
+    if (TickerMode.of(context)) context.read<ProfileCubit>().load();
   }
 
   Future<void> _logout() async {
@@ -152,7 +153,7 @@ class _ProfileViewState extends State<ProfileView> {
                           children: [
                             ProfileInfoTile(
                               icon: Icons.credit_card_rounded,
-                              label: 'سجل المدفوعات والمنصات المحلية',
+                              label: 'سجل الدفع',
                               onTap: () =>
                                   context.push(AppRoutes.paymentsHistory),
                             ),

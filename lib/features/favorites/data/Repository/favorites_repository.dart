@@ -5,4 +5,6 @@
 abstract class FavoritesRepository {
   /// ids الأماكن المفضلة
   List<String> getFavoriteIds();
+
+  Future<List<String>> toggle(String placeId);
 }

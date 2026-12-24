@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -39,7 +40,10 @@ import 'package:hawalayk/features/profile/presentation/view/active_bookings_view
 ///
 /// TODO(العضو 5): redirect حسب حالة تسجيل الدخول (AuthCubit).
 abstract class AppRouter {
+  static final _rootKey = GlobalKey<NavigatorState>();
+
   static final GoRouter router = GoRouter(
+    navigatorKey: _rootKey,
     initialLocation: AppRoutes.splash,
     routes: [
       GoRoute(
@@ -86,10 +90,12 @@ abstract class AppRouter {
               routes: [
                 GoRoute(
                 path: 'payments',
+                parentNavigatorKey: _rootKey, // فوق الشريط السفلي
                 builder: (context, state) => const PaymentsHistoryView(),
                 ),
                 GoRoute(
                 path: 'bookings',
+                parentNavigatorKey: _rootKey, // فوق الشريط السفلي
                  builder: (context, state) => const ActiveBookingsView(),
                  ),
                 GoRoute(

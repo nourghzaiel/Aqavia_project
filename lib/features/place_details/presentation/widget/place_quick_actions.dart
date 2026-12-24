@@ -22,7 +22,7 @@ class PlaceQuickActions extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: _Tile(icon: AppIcons.menuBook, label: 'عرض المينيو', onTap: onMenu),
+          child: _Tile(icon: AppIcons.menuBook, label: 'عرض المنيو', onTap: onMenu),
         ),
       ],
     );
