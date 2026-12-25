@@ -34,14 +34,20 @@ import 'package:hawalayk/features/map/presentation/widget/user_location_marker.d
 import 'package:hawalayk/features/places/presentation/manager/places_cubit.dart';
 import 'package:hawalayk/features/places/presentation/manager/places_state.dart';
 import 'package:hawalayk/features/search/presentation/view/search_view.dart';
+import 'package:hawalayk/features/route_navigation/data/model/route_info.dart';
+import 'package:hawalayk/features/route_navigation/presentation/manager/route_cubit.dart';
+import 'package:hawalayk/features/route_navigation/presentation/manager/route_state.dart';
+import 'package:hawalayk/features/route_navigation/presentation/widget/route_info_card.dart';
+import 'package:hawalayk/features/route_navigation/presentation/widget/route_polyline_layer.dart';
+import 'package:hawalayk/features/route_navigation/presentation/widget/route_start_button.dart';
+import 'package:hawalayk/features/route_navigation/presentation/widget/route_status_banner.dart';
 
 /// 👤 المسؤول: العضو 2 — الخريطة + موقع المستخدم
 /// تاب الخريطة بالشريط السفلي: خريطة OSM تفاعلية بتعرض موقع المستخدم
 /// والمطاعم والكافيهات (Markers مميزة)، وكرت للمكان المحدد بيفتح صفحة التفاصيل.
 ///
 /// الفلاتر (FiltersCubit) مطبّقة على الـ Markers + زر الفلتر أعلى الخريطة.
-/// TODO(العضو 3): إضافة RoutePolylineLayer داخل children الخاصة بـ FlutterMap
-///   (بعد TileLayer وقبل PlaceMarkersLayer).
+/// العضو 3: المسار مضاف هون (RoutePolylineLayer + بانر + كرت المعلومات + زر ابدأ المسار).
 class MapView extends StatefulWidget {
   const MapView({super.key});
 
@@ -149,6 +155,20 @@ class _MapViewState extends State<MapView>
     );
   }
 
+  /// العضو 3: لما يجهز مسار جديد منعمل zoom ليظهر كلو على الشاشة
+  /// (padding من تحت أكبر عشان الكروت يلي أسفل الخريطة ما تغطي المسار)
+  void _fitRoute(RouteInfo route) {
+    if (!_mapReady || route.points.length < 2) return;
+    _cameraAnimation.stop();
+    _mapController.fitCamera(
+      CameraFit.coordinates(
+        coordinates: route.points,
+        padding: const EdgeInsets.fromLTRB(40, 150, 40, 300),
+        maxZoom: 17,
+      ),
+    );
+  }
+
   // ---------------------------------------------------------------------------
   // الأفعال
   // ---------------------------------------------------------------------------
@@ -203,6 +223,12 @@ class _MapViewState extends State<MapView>
               context.read<MapCubit>().clearSelection();
             }
           },
+        ),
+        // العضو 3: أول ما يوصل مسار جديد منكبّر الكاميرا ليظهر كلو
+        BlocListener<RouteCubit, RouteState>(
+          listenWhen: (prev, curr) =>
+              curr.route != null && prev.route != curr.route,
+          listener: (_, state) => _fitRoute(state.route!),
         ),
         // أول ما يتحدد موقع المستخدم (أو يتغير) منروح عليه
         BlocListener<LocationCubit, LocationState>(
@@ -269,6 +295,8 @@ class _MapViewState extends State<MapView>
           errorTileCallback: (tile, error, stackTrace) =>
               context.read<MapCubit>().onTileError(),
         ),
+        // العضو 3: مسار الوصول (تحت موقع المستخدم والدبابيس)
+        const RoutePolylineLayer(),
         // موقع المستخدم (تحت دبابيس الأماكن)
         if (userLocation != null)
           MarkerLayer(
@@ -354,6 +382,12 @@ class _MapViewState extends State<MapView>
       );
     }
 
+    // العضو 3: بانر المسار (تحميل / خطأ / لا إنترنت / لا يوجد مسار)
+    final routeState = context.watch<RouteCubit>().state;
+    if (routeState.isLoading || routeState.hasFailure) {
+      banners.add(const RouteStatusBanner());
+    }
+
     // في أماكن بس الفلاتر شالتها كلها
     if (placesState.status == ViewStatus.success &&
         placesState.places.isNotEmpty &&
@@ -411,6 +445,7 @@ class _MapViewState extends State<MapView>
   Widget _buildBottomOverlay(MapState mapState, LocationState locationState) {
     final selected = mapState.selectedPlace;
     final user = locationState.userLocation;
+    final routeState = context.watch<RouteCubit>().state;
 
     // Scaffold الشل (extendBody) بيضيف ارتفاع الشريط السفلي لـ padding.bottom
     final bottomInset = MediaQuery.paddingOf(context).bottom;
@@ -423,15 +458,25 @@ class _MapViewState extends State<MapView>
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: RecenterButton(
-              isLoading: locationState.isLocating,
-              hasLocation: locationState.hasLocation,
-              onPressed: _onRecenter,
-            ),
+          // زر ابدأ المسار (العضو 3) بجنب زر موقعي
+          Row(
+            children: [
+              if (selected != null && !routeState.isRoutingTo(selected))
+                RouteStartButton(place: selected),
+              const Spacer(),
+              RecenterButton(
+                isLoading: locationState.isLocating,
+                hasLocation: locationState.hasLocation,
+                onPressed: _onRecenter,
+              ),
+            ],
           ),
           AppSpacing.gapSm,
+          // كرت معلومات الرحلة (بيظهر بس إذا في مسار جاهز)
+          if (routeState.hasRoute) ...[
+            const RouteInfoCard(),
+            AppSpacing.gapSm,
+          ],
           if (selected != null) ...[
             MapPlacePreviewCard(
               place: selected,

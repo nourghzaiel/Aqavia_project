@@ -1,8 +1,12 @@
+import 'package:latlong2/latlong.dart';
+
+import 'package:hawalayk/core/error/result.dart';
+import 'package:hawalayk/features/route_navigation/data/model/route_info.dart';
+
 /// 👤 المسؤول: العضو 3 — المسارات والتنقل
 /// الـ Repository يلي بتتعامل معو الـ Cubits (ما بتحكي مع الـ data source مباشرة).
-/// TODO:
-/// - جلب مسار بين نقطتين كـ Result<RouteInfo>
-/// - حالات: فشل الجلب، لا يوجد مسار
 abstract class RouteRepository {
-  // TODO: عرّفوا العمليات (يفضّل ترجّعوا Result<T> من core/error/result.dart)
+  /// مسار بين نقطتين. الأخطاء بترجع كـ Failed:
+  /// [NoInternetFailure] / [NoRouteFailure] / [ServerFailure] / [UnknownFailure]
+  Future<Result<RouteInfo>> getRoute({required LatLng from, required LatLng to});
 }
