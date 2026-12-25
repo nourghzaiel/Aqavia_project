@@ -377,24 +377,29 @@ class _MapViewState extends State<MapView>
           padding: const EdgeInsets.all(AppSpacing.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: SearchView(
-                      onPlaceSelected: context.read<MapCubit>().selectPlace,
-                    ),
-                  ),
-                  AppSpacing.gapSm,
-                  const FilterButton(),
-                ],
-              ),
-              AppSpacing.gapSm,
-              const Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: MapLegend(),
-              ),
+           children: [
+  Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(
+        child: SearchView(
+          showResults: false,
+          onPlaceSelected: context.read<MapCubit>().selectPlace,
+        ),
+      ),
+      AppSpacing.gapSm,
+      const FilterButton(),
+    ],
+  ),
+  AppSpacing.gapSm,
+  SearchResultsPanel(
+    onPlaceSelected: context.read<MapCubit>().selectPlace,
+  ),
+  AppSpacing.gapSm,
+  const Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: MapLegend(),
+  ),
               for (final banner in banners) ...[AppSpacing.gapSm, banner],
             ],
           ),
