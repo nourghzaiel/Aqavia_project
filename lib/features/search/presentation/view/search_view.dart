@@ -56,7 +56,7 @@ class SearchResultsPanel extends StatelessWidget {
         return Container(
           clipBehavior: Clip.antiAlias,
           constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.37,
+            maxHeight: MediaQuery.sizeOf(context).height * 0.4,
           ),
           decoration: AppDecorations.floating().copyWith(
             borderRadius: AppRadius.mdAll,

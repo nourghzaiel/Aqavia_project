@@ -41,7 +41,7 @@ import 'package:hawalayk/features/route_navigation/presentation/widget/route_inf
 import 'package:hawalayk/features/route_navigation/presentation/widget/route_polyline_layer.dart';
 import 'package:hawalayk/features/route_navigation/presentation/widget/route_start_button.dart';
 import 'package:hawalayk/features/route_navigation/presentation/widget/route_status_banner.dart';
-
+import 'package:hawalayk/features/search/presentation/manager/search_cubit.dart';
 /// 👤 المسؤول: العضو 2 — الخريطة + موقع المستخدم
 /// تاب الخريطة بالشريط السفلي: خريطة OSM تفاعلية بتعرض موقع المستخدم
 /// والمطاعم والكافيهات (Markers مميزة)، وكرت للمكان المحدد بيفتح صفحة التفاصيل.
@@ -401,7 +401,8 @@ class _MapViewState extends State<MapView>
         ),
       );
     }
-
+final isSearchResultsVisible =
+    context.watch<SearchCubit>().state.query.isNotEmpty;
     return Positioned(
       top: 0,
       left: 0,
@@ -411,7 +412,8 @@ class _MapViewState extends State<MapView>
           padding: const EdgeInsets.all(AppSpacing.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-           children: [
+      children: [
+  // أولاً: البحث والفلاتر
   Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -425,17 +427,28 @@ class _MapViewState extends State<MapView>
       const FilterButton(),
     ],
   ),
+
   AppSpacing.gapSm,
+
+  // ثانياً: مفتاح الخريطة تحت حقل البحث
+  if (!isSearchResultsVisible) ...[
+    const Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: MapLegend(),
+    ),
+    AppSpacing.gapSm,
+  ],
+
+  // ثالثاً: نتائج البحث
   SearchResultsPanel(
     onPlaceSelected: context.read<MapCubit>().selectPlace,
   ),
-  AppSpacing.gapSm,
-  const Align(
-    alignment: AlignmentDirectional.centerStart,
-    child: MapLegend(),
-  ),
-              for (final banner in banners) ...[AppSpacing.gapSm, banner],
-            ],
+
+  for (final banner in banners) ...[
+    AppSpacing.gapSm,
+    banner,
+  ],
+],
           ),
         ),
       ),
@@ -449,7 +462,8 @@ class _MapViewState extends State<MapView>
 
     // Scaffold الشل (extendBody) بيضيف ارتفاع الشريط السفلي لـ padding.bottom
     final bottomInset = MediaQuery.paddingOf(context).bottom;
-
+final isSearchResultsVisible =
+    context.watch<SearchCubit>().state.query.isNotEmpty;
     return Positioned(
       left: AppSpacing.md,
       right: AppSpacing.md,
@@ -461,7 +475,9 @@ class _MapViewState extends State<MapView>
           // زر ابدأ المسار (العضو 3) بجنب زر موقعي
           Row(
             children: [
-              if (selected != null && !routeState.isRoutingTo(selected))
+            if (selected != null &&
+    !routeState.isRoutingTo(selected) &&
+    !isSearchResultsVisible)
                 RouteStartButton(place: selected),
               const Spacer(),
               RecenterButton(
