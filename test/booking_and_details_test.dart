@@ -124,6 +124,19 @@ class _FakeAuthRepository implements AuthRepository {
 class _FakeFavoritesRepository implements FavoritesRepository {
   @override
   List<String> getFavoriteIds() => const ['1', '2'];
+
+  @override
+  Future<List<String>> toggle(String placeId) async {
+    final ids = getFavoriteIds().toList();
+
+    if (ids.contains(placeId)) {
+      ids.remove(placeId);
+    } else {
+      ids.add(placeId);
+    }
+
+    return ids;
+  }
 }
 
 Future<BookingsRepositoryImpl> _bookingsRepo([
