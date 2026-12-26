@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -40,7 +41,10 @@ import 'package:hawalayk/features/profile/presentation/view/active_bookings_view
 ///
 /// TODO(العضو 5): redirect حسب حالة تسجيل الدخول (AuthCubit).
 abstract class AppRouter {
+  static final _rootKey = GlobalKey<NavigatorState>();
+
   static final GoRouter router = GoRouter(
+    navigatorKey: _rootKey,
     initialLocation: AppRoutes.splash,
     routes: [
       GoRoute(
@@ -71,45 +75,49 @@ abstract class AppRouter {
         builder: (context, state, navigationShell) =>
             MainShell(navigationShell: navigationShell),
         branches: [
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.map,
-                builder: (context, state) => const MapView(),
-              ),
-            ],
-          ),
-
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.favorites,
-                builder: (context, state) => const FavoritesView(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.profile,
-                builder: (context, state) => const ProfileView(),
-                routes: [
-                  GoRoute(
-                    path: 'payments',
-                    builder: (context, state) => const PaymentsHistoryView(),
-                  ),
-                  GoRoute(
-                    path: 'bookings',
-                    builder: (context, state) => const ActiveBookingsView(),
-                  ),
-                  GoRoute(
-                    path: 'edit',
-                    builder: (context, state) => const EditProfileView(),
-                  ),
-                ],
-              ),
-            ],
-          ),
+StatefulShellBranch(
+  routes: [
+    GoRoute(
+      path: AppRoutes.map,
+      builder: (context, state) => const MapView(),
+    ),
+  ],
+),
+StatefulShellBranch(
+  routes: [
+    GoRoute(
+      path: AppRoutes.favorites,
+      builder: (context, state) => const FavoritesView(),
+    ),
+  ],
+),
+StatefulShellBranch(
+  routes: [
+    GoRoute(
+      path: AppRoutes.profile,
+      builder: (context, state) => const ProfileView(),
+      routes: [
+        GoRoute(
+          path: 'payments',
+          parentNavigatorKey: _rootKey,
+          builder: (context, state) =>
+              const PaymentsHistoryView(),
+        ),
+        GoRoute(
+          path: 'bookings',
+          parentNavigatorKey: _rootKey,
+          builder: (context, state) =>
+              const ActiveBookingsView(),
+        ),
+        GoRoute(
+          path: 'edit',
+          builder: (context, state) =>
+              const EditProfileView(),
+        ),
+      ],
+    ),
+  ],
+),
         ],
       ),
 

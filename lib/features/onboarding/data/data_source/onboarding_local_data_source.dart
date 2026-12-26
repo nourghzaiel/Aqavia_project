@@ -25,8 +25,8 @@ class OnboardingLocalDataSourceImpl implements OnboardingLocalDataSource {
       background: AppAssets.onboarding1,
     ),
     OnboardingPageData(
-      title: 'تعرّف على التفاصيل\nقبل ما تروح',
-      subtitle: 'شوف التقييمات والمينيو والموقع،\nواحجز طاولتك بكل سهولة',
+      title: 'كل التفاصيل\nبين يديك قبل زيارتك',
+      subtitle: 'تصفح التقييمات والمنيو والموقع،\nواحجز طاولتك بكل سهولة',
       art: OnboardingArt.placeCard,
       background: AppAssets.onboarding2,
     ),

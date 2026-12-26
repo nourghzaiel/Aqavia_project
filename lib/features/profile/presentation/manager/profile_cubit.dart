@@ -27,15 +27,17 @@ class ProfileCubit extends Cubit<ProfileState> {
 
       // الحجوزات النشطة للمستخدم الحالي (من BookingsRepository تبع العضو 1):
       // مؤكدة وما فات وقتها. المقاعد = مجموع عدد الأشخاص.
-      final bookings = user == null
+      final all = user == null
           ? <Booking>[]
           : _bookings.getBookings(user.id).fold<List<Booking>>(
               (_) => <Booking>[],
-              (all) => all.where((b) => b.isActive).toList(),
+              (list) => list,
             );
+      final bookings = all.where((b) => b.isActive).toList();
 
       emit(state.copyWith(
         status: ViewStatus.success,
+        bookings: all,
         user: user,
         favoritesCount: favorites,
         bookingsCount: bookings.length,
@@ -62,6 +64,11 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<void> changeAvatar(String sourcePath) async {
     final saved = await _auth.setAvatar(sourcePath);
     emit(state.copyWith(avatarPath: saved));
+  }
+
+  Future<void> cancelBooking(String id) async {
+    await _bookings.cancelBooking(id);
+    load();
   }
 
   Future<void> logout() async {

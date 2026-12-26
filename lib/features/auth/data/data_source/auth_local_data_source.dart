@@ -28,7 +28,10 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   /// المستخدم بينحفظ كـ User.toJson() بمفتاح StorageKeys.currentUser
   @override
   Future<User> saveLogin(String email, {String? name, String? phone}) async {
-    final existing = getCurrentUser();
+    final saved = _prefs.getString('user_$email');
+    final existing = saved != null
+        ? User.fromJson(jsonDecode(saved) as Map<String, dynamic>)
+        : getCurrentUser();
     // إذا نفس الإيميل: نحافظ على الـ id وباقي البيانات
     final prev = (existing != null && existing.email == email) ? existing : null;
 
@@ -42,6 +45,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     );
 
     await _prefs.setString(StorageKeys.currentUser, jsonEncode(user.toJson()));
+    await _prefs.setString('user_$email', jsonEncode(user.toJson()));
     await _prefs.setBool(StorageKeys.isLoggedIn, true);
     return user;
   }
@@ -68,6 +72,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     if (current == null) throw StateError('لا يوجد مستخدم مسجّل');
 
     final user = User(id: current.id, name: name, email: email, phone: phone);
+    await _prefs.setString('user_$email', jsonEncode(user.toJson()));
     await _prefs.setString(StorageKeys.currentUser, jsonEncode(user.toJson()));
     return user;
   }

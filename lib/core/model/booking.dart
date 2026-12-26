@@ -24,7 +24,10 @@ class Booking extends Equatable {
     required this.depositAmount,
     required this.createdAt,
     this.status = BookingStatus.confirmed,
+    this.transactionId = '',
   });
+
+  final String transactionId;
 
   final String id;
   final String userId;
@@ -52,6 +55,7 @@ class Booking extends Equatable {
     depositAmount: (json['depositAmount'] as num).toDouble(),
     createdAt: DateTime.parse(json['createdAt'] as String),
     status: BookingStatus.values.byName(json['status'] as String),
+    transactionId: json['transactionId'] as String? ?? '',
   );
 
   Map<String, dynamic> toJson() => {
@@ -66,6 +70,7 @@ class Booking extends Equatable {
     'depositAmount': depositAmount,
     'createdAt': createdAt.toIso8601String(),
     'status': status.name,
+    'transactionId': transactionId,
   };
 
   Booking copyWith({BookingStatus? status}) => Booking(
@@ -80,6 +85,7 @@ class Booking extends Equatable {
     depositAmount: depositAmount,
     createdAt: createdAt,
     status: status ?? this.status,
+    transactionId: transactionId,
   );
 
   /// تاريخ ووقت بداية الحجز
@@ -115,5 +121,6 @@ class Booking extends Equatable {
     depositAmount,
     createdAt,
     status,
+    transactionId,
   ];
 }

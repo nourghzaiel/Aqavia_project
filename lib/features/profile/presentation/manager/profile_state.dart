@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:hawalayk/core/model/user.dart';
+import 'package:hawalayk/core/model/booking.dart';
 import 'package:hawalayk/core/util/view_status.dart';
 
 /// 👤 المسؤول: العضو 5 — تسجيل الدخول + المفضلة + البروفايل
@@ -12,7 +13,11 @@ class ProfileState extends Equatable {
     this.seatsCount = 0,
     this.favoritesCount = 0,
     this.avatarPath,
+    this.bookings = const [],
   });
+
+  /// كل حجوزات المستخدم (نشطة وسابقة وملغية)
+  final List<Booking> bookings;
 
   final ViewStatus status;
 
@@ -36,8 +41,10 @@ class ProfileState extends Equatable {
     int? seatsCount,
     int? favoritesCount,
     String? avatarPath,
+    List<Booking>? bookings,
   }) {
     return ProfileState(
+      bookings: bookings ?? this.bookings,
       avatarPath: avatarPath ?? this.avatarPath,
       status: status ?? this.status,
       user: user ?? this.user,
@@ -55,5 +62,6 @@ class ProfileState extends Equatable {
         seatsCount,
         favoritesCount,
         avatarPath,
+        bookings,
       ];
 }

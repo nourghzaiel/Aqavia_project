@@ -36,8 +36,8 @@ class _MenuViewState extends State<MenuView> {
     return BlocBuilder<MenuCubit, MenuState>(
       builder: (context, state) {
         return HeroSheetScaffold(
-          title: state.placeName ?? 'المينيو',
-          subtitle: state.placeName == null ? null : 'المينيو',
+          title: state.placeName ?? 'المنيو',
+          subtitle: state.placeName == null ? null : 'المنيو',
           imageUrl: state.placeImage,
           child: _content(context, state),
         );
@@ -52,7 +52,7 @@ class _MenuViewState extends State<MenuView> {
         return const LoadingView();
       case ViewStatus.failure:
         return ErrorView(
-          message: state.errorMessage ?? 'تعذّر تحميل المينيو',
+          message: state.errorMessage ?? 'تعذّر تحميل المنيو',
           onRetry: () => context.read<MenuCubit>().load(widget.placeId),
         );
       case ViewStatus.success:
@@ -73,7 +73,7 @@ class _MenuBody extends StatelessWidget {
         child: Padding(
           padding: AppSpacing.screenPadding,
           child: Text(
-            'ما في أصناف بالمينيو حالياً.',
+            'ما في أصناف بالمنيو حالياً.',
             style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
           ),
         ),
