@@ -33,6 +33,7 @@ import 'package:hawalayk/features/map/presentation/widget/recenter_button.dart';
 import 'package:hawalayk/features/map/presentation/widget/user_location_marker.dart';
 import 'package:hawalayk/features/places/presentation/manager/places_cubit.dart';
 import 'package:hawalayk/features/places/presentation/manager/places_state.dart';
+import 'package:hawalayk/features/search/presentation/view/search_view.dart';
 import 'package:hawalayk/features/route_navigation/data/model/route_info.dart';
 import 'package:hawalayk/features/route_navigation/presentation/manager/route_cubit.dart';
 import 'package:hawalayk/features/route_navigation/presentation/manager/route_state.dart';
@@ -40,7 +41,7 @@ import 'package:hawalayk/features/route_navigation/presentation/widget/route_inf
 import 'package:hawalayk/features/route_navigation/presentation/widget/route_polyline_layer.dart';
 import 'package:hawalayk/features/route_navigation/presentation/widget/route_start_button.dart';
 import 'package:hawalayk/features/route_navigation/presentation/widget/route_status_banner.dart';
-
+import 'package:hawalayk/features/search/presentation/manager/search_cubit.dart';
 /// 👤 المسؤول: العضو 2 — الخريطة + موقع المستخدم
 /// تاب الخريطة بالشريط السفلي: خريطة OSM تفاعلية بتعرض موقع المستخدم
 /// والمطاعم والكافيهات (Markers مميزة)، وكرت للمكان المحدد بيفتح صفحة التفاصيل.
@@ -248,7 +249,12 @@ class _MapViewState extends State<MapView>
                 color: AppColors.background,
                 child: LoadingView(),
               ),
-            _buildTopOverlay(mapState, locationState, placesState, visiblePlaces),
+            _buildTopOverlay(
+              mapState,
+              locationState,
+              placesState,
+              visiblePlaces,
+            ),
             _buildBottomOverlay(mapState, locationState),
           ],
         ),
@@ -336,14 +342,15 @@ class _MapViewState extends State<MapView>
     if (locationState.hasIssue) {
       final needsSettings =
           locationState.issue == LocationIssue.serviceDisabled ||
-              locationState.issue == LocationIssue.permissionDeniedForever;
+          locationState.issue == LocationIssue.permissionDeniedForever;
       banners.add(
         MapStatusBanner(
           icon: Icons.location_off_rounded,
           message: locationState.message ?? 'تعذّر تحديد موقعك',
           actionLabel: needsSettings ? 'فتح الإعدادات' : 'إعادة المحاولة',
-          onAction:
-              needsSettings ? location.openSettings : location.fetchLocation,
+          onAction: needsSettings
+              ? location.openSettings
+              : location.fetchLocation,
           onClose: location.dismissIssue,
         ),
       );
@@ -394,7 +401,8 @@ class _MapViewState extends State<MapView>
         ),
       );
     }
-
+final isSearchResultsVisible =
+    context.watch<SearchCubit>().state.query.isNotEmpty;
     return Positioned(
       top: 0,
       left: 0,
@@ -404,19 +412,43 @@ class _MapViewState extends State<MapView>
           padding: const EdgeInsets.all(AppSpacing.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Row(
-                children: [
-                  MapLegend(),
-                  Spacer(),
-                  FilterButton(),
-                ],
-              ),
-              for (final banner in banners) ...[
-                AppSpacing.gapSm,
-                banner,
-              ],
-            ],
+      children: [
+  // أولاً: البحث والفلاتر
+  Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(
+        child: SearchView(
+          showResults: false,
+          onPlaceSelected: context.read<MapCubit>().selectPlace,
+        ),
+      ),
+      AppSpacing.gapSm,
+      const FilterButton(),
+    ],
+  ),
+
+  AppSpacing.gapSm,
+
+  // ثانياً: مفتاح الخريطة تحت حقل البحث
+  if (!isSearchResultsVisible) ...[
+    const Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: MapLegend(),
+    ),
+    AppSpacing.gapSm,
+  ],
+
+  // ثالثاً: نتائج البحث
+  SearchResultsPanel(
+    onPlaceSelected: context.read<MapCubit>().selectPlace,
+  ),
+
+  for (final banner in banners) ...[
+    AppSpacing.gapSm,
+    banner,
+  ],
+],
           ),
         ),
       ),
@@ -430,7 +462,8 @@ class _MapViewState extends State<MapView>
 
     // Scaffold الشل (extendBody) بيضيف ارتفاع الشريط السفلي لـ padding.bottom
     final bottomInset = MediaQuery.paddingOf(context).bottom;
-
+final isSearchResultsVisible =
+    context.watch<SearchCubit>().state.query.isNotEmpty;
     return Positioned(
       left: AppSpacing.md,
       right: AppSpacing.md,
@@ -442,7 +475,9 @@ class _MapViewState extends State<MapView>
           // زر ابدأ المسار (العضو 3) بجنب زر موقعي
           Row(
             children: [
-              if (selected != null && !routeState.isRoutingTo(selected))
+            if (selected != null &&
+    !routeState.isRoutingTo(selected) &&
+    !isSearchResultsVisible)
                 RouteStartButton(place: selected),
               const Spacer(),
               RecenterButton(
@@ -461,8 +496,9 @@ class _MapViewState extends State<MapView>
           if (selected != null) ...[
             MapPlacePreviewCard(
               place: selected,
-              distanceKm:
-                  user == null ? null : distanceInKm(user, selected.position),
+              distanceKm: user == null
+                  ? null
+                  : distanceInKm(user, selected.position),
               onClose: context.read<MapCubit>().clearSelection,
               onOpenDetails: () => _openDetails(selected),
             ),

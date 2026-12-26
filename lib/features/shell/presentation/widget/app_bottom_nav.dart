@@ -7,14 +7,17 @@ import 'package:hawalayk/core/style/app_shapes.dart';
 /// شريط التنقل السفلي العائم: الخريطة، البحث، المفضلة، الملف الشخصي.
 /// ملاحظة: الترتيب هون لازم يكون نفس ترتيب branches بالـ AppRouter.
 class AppBottomNav extends StatelessWidget {
-  const AppBottomNav({super.key, required this.currentIndex, required this.onTap});
+  const AppBottomNav({
+    super.key,
+    required this.currentIndex,
+    required this.onTap,
+  });
 
   final int currentIndex;
   final ValueChanged<int> onTap;
 
   static const List<_NavItem> _items = [
     _NavItem(AppIcons.map, 'الخريطة'),
-    _NavItem(AppIcons.search, 'البحث'),
     _NavItem(AppIcons.favoriteBorder, 'المفضلة'),
     _NavItem(AppIcons.profile, 'حسابي'),
   ];
@@ -39,14 +42,18 @@ class AppBottomNav extends StatelessWidget {
                     Icon(
                       _items[i].icon,
                       size: 26,
-                      color: i == currentIndex ? AppColors.primary : AppColors.textSecondary,
+                      color: i == currentIndex
+                          ? AppColors.primary
+                          : AppColors.textSecondary,
                     ),
                     const SizedBox(height: 2),
                     Text(
                       _items[i].label,
                       style: TextStyle(
                         fontSize: 11,
-                        color: i == currentIndex ? AppColors.primary : AppColors.textSecondary,
+                        color: i == currentIndex
+                            ? AppColors.primary
+                            : AppColors.textSecondary,
                       ),
                     ),
                   ],
