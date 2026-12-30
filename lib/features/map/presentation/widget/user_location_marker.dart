@@ -6,9 +6,19 @@ import 'package:flutter/material.dart';
 class UserLocationMarker extends StatelessWidget {
   const UserLocationMarker({super.key});
 
+  static const double size = 20;
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox.shrink(); // TODO: ابنوا الويدجت
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: Colors.blue,
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.white, width: 3),
+        boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4)],
+      ),
+    );
   }
 }

@@ -24,3 +24,11 @@ class LocationFailure extends Failure {
 class UnknownFailure extends Failure {
   const UnknownFailure([super.message = 'صار خطأ غير متوقع']);
 }
+
+class NoInternetFailure extends Failure {
+  const NoInternetFailure([super.message = 'لا يوجد اتصال بالإنترنت']);
+}
+
+class NoRouteFailure extends Failure {
+  const NoRouteFailure([super.message = 'تعذّر العثور على مسار']);
+}

@@ -8,7 +8,7 @@ import 'places_di.dart';
 import 'route_di.dart';
 import 'user_di.dart';
 
-/// Service Locator (GetIt). الاستخدام بأي مكان:  sl<PlacesRepository>()
+/// Service Locator (GetIt). الاستخدام داخل الكود بعد تسجيل الـ dependencies.
 /// ⚠️ ما تستخدموه داخل الـ Widgets مباشرة. الـ Widgets بتاخد الـ Cubit من
 /// BlocProvider/context.read، والـ Cubit بياخد الـ Repository بالـ constructor.
 final GetIt sl = GetIt.instance;

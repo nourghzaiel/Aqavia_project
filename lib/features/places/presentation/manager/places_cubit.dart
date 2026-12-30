@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hawalayk/features/places/data/Repository/places_repository.dart';
 import 'places_state.dart';
+import 'package:hawalayk/core/util/view_status.dart';
 
 /// ViewModel (MVVM). 👤 المسؤول: العضو 4 — الداتا + البحث + الفلاتر
 /// TODO:
@@ -8,6 +9,16 @@ import 'places_state.dart';
 class PlacesCubit extends Cubit<PlacesState> {
   PlacesCubit(this._repository) : super(const PlacesState());
 
-  // ignore: unused_field
   final PlacesRepository _repository;
+
+  Future<void> loadPlaces() async {
+    emit(state.copyWith(status: ViewStatus.loading, places: state.places));
+    final result = await _repository.getPlaces();
+    result.fold(
+      (failure) => emit(
+        PlacesState(status: ViewStatus.failure, errorMessage: failure.message),
+      ),
+      (places) => emit(PlacesState(status: ViewStatus.success, places: places)),
+    );
+  }
 }
