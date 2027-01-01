@@ -12,7 +12,10 @@ import 'package:hawalayk/features/route_navigation/data/model/route_info.dart';
 ///   success = المسار جاهز، failure = فشل ([failure] فيها السبب)
 /// - [destination]: الوجهة المختارة (بتضل موجودة حتى لو فشل الطلب عشان إعادة المحاولة)
 /// - [origin]: نقطة البداية يلي انطلب منها المسار
-/// - [route]: نتيجة المسار (null إلا إذا success)
+/// - [route]: الجزء الباقي من المسار (بيقصر كل ما المستخدم يتقدم)
+/// - [livePosition]: موقع المستخدم المباشر أثناء المسار (null قبل ما يتحرك)
+/// - [arrived]: وصل المستخدم للوجهة
+/// - [fitTick]: بيزيد بس لما المستخدم يبدأ مسار جديد (عشان الكاميرا تكبّر عليه مرة وحدة)
 class RouteState extends Equatable {
   const RouteState({
     this.status = ViewStatus.initial,
@@ -20,6 +23,9 @@ class RouteState extends Equatable {
     this.origin,
     this.route,
     this.failure,
+    this.livePosition,
+    this.arrived = false,
+    this.fitTick = 0,
   });
 
   final ViewStatus status;
@@ -27,6 +33,9 @@ class RouteState extends Equatable {
   final LatLng? origin;
   final RouteInfo? route;
   final Failure? failure;
+  final LatLng? livePosition;
+  final bool arrived;
+  final int fitTick;
 
   bool get isLoading => status == ViewStatus.loading;
   bool get hasRoute => status == ViewStatus.success && route != null;
@@ -42,6 +51,9 @@ class RouteState extends Equatable {
     LatLng? origin,
     RouteInfo? route,
     Failure? failure,
+    LatLng? livePosition,
+    bool? arrived,
+    int? fitTick,
   }) {
     return RouteState(
       status: status ?? this.status,
@@ -49,9 +61,21 @@ class RouteState extends Equatable {
       origin: origin ?? this.origin,
       route: route ?? this.route,
       failure: failure ?? this.failure,
+      livePosition: livePosition ?? this.livePosition,
+      arrived: arrived ?? this.arrived,
+      fitTick: fitTick ?? this.fitTick,
     );
   }
 
   @override
-  List<Object?> get props => [status, destination, origin, route, failure];
+  List<Object?> get props => [
+        status,
+        destination,
+        origin,
+        route,
+        failure,
+        livePosition,
+        arrived,
+        fitTick,
+      ];
 }

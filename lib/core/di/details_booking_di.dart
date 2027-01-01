@@ -19,9 +19,19 @@ void registerDetailsBookingDependencies() {
   sl.registerFactory<MenuCubit>(() => MenuCubit(sl()));
 
   // الحجز (محلياً)
-  sl.registerLazySingleton<BookingsLocalDataSource>(() => BookingsLocalDataSourceImpl(sl()));
-  sl.registerLazySingleton<BookingsRepository>(() => BookingsRepositoryImpl(sl()));
-  sl.registerFactory<BookingCubit>(() => BookingCubit(sl())); //                   PlacesRepository
-  sl.registerFactory<PaymentCubit>(() => PaymentCubit(sl(), sl())); //             BookingsRepository + AuthRepository
-  sl.registerFactory<BookingConfirmationCubit>(() => BookingConfirmationCubit(sl()));
+  sl.registerLazySingleton<BookingsLocalDataSource>(
+    () => BookingsLocalDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<BookingsRepository>(
+    () => BookingsRepositoryImpl(sl()),
+  );
+  sl.registerFactory<BookingCubit>(
+    () => BookingCubit(sl()),
+  ); //                   PlacesRepository
+  sl.registerFactory<PaymentCubit>(
+    () => PaymentCubit(sl(), sl()),
+  ); //             BookingsRepository + AuthRepository
+  sl.registerFactory<BookingConfirmationCubit>(
+    () => BookingConfirmationCubit(sl()),
+  );
 }

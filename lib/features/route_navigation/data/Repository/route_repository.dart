@@ -9,4 +9,7 @@ abstract class RouteRepository {
   /// مسار بين نقطتين. الأخطاء بترجع كـ Failed:
   /// [NoInternetFailure] / [NoRouteFailure] / [ServerFailure] / [UnknownFailure]
   Future<Result<RouteInfo>> getRoute({required LatLng from, required LatLng to});
+
+  /// موقع المستخدم المباشر (بيوصل موقع جديد كل ما تحرك). بنستخدمو بس لما يكون في مسار.
+  Stream<LatLng> watchUserPosition();
 }
