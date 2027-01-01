@@ -169,6 +169,16 @@ class _MapViewState extends State<MapView>
     );
   }
 
+  /// العضو 3: بنحرّك الكاميرا بس إذا المستخدم طلع من الجزء الظاهر من الخريطة
+  /// (هيك ما منزعج المستخدم إذا عم يحرّك الخريطة بإيدو)
+  void _followUser(LatLng position) {
+    if (!_mapReady) return;
+    final camera = _mapController.camera;
+    if (camera.visibleBounds.contains(position)) return;
+    _cameraAnimation.stop();
+    _mapController.move(position, camera.zoom);
+  }
+
   // ---------------------------------------------------------------------------
   // الأفعال
   // ---------------------------------------------------------------------------
@@ -224,11 +234,19 @@ class _MapViewState extends State<MapView>
             }
           },
         ),
-        // العضو 3: أول ما يوصل مسار جديد منكبّر الكاميرا ليظهر كلو
+        // العضو 3: أول ما يبدأ مسار جديد منكبّر الكاميرا ليظهر كلو
+        // (fitTick بيزيد بس عند بداية مسار، فما بتتحرك الكاميرا مع كل خطوة)
         BlocListener<RouteCubit, RouteState>(
           listenWhen: (prev, curr) =>
-              curr.route != null && prev.route != curr.route,
+              curr.route != null && prev.fitTick != curr.fitTick,
           listener: (_, state) => _fitRoute(state.route!),
+        ),
+        // العضو 3: إذا المستخدم تحرك وطلع من حدود الشاشة منلحقو
+        BlocListener<RouteCubit, RouteState>(
+          listenWhen: (prev, curr) =>
+              curr.livePosition != null &&
+              prev.livePosition != curr.livePosition,
+          listener: (_, state) => _followUser(state.livePosition!),
         ),
         // أول ما يتحدد موقع المستخدم (أو يتغير) منروح عليه
         BlocListener<LocationCubit, LocationState>(
@@ -267,7 +285,9 @@ class _MapViewState extends State<MapView>
     LocationState locationState,
     List<Place> visiblePlaces,
   ) {
-    final userLocation = locationState.userLocation;
+    // العضو 3: أثناء وجود مسار المؤشر بيتبع الموقع المباشر
+    final liveLocation = context.watch<RouteCubit>().state.livePosition;
+    final userLocation = liveLocation ?? locationState.userLocation;
 
     return FlutterMap(
       mapController: _mapController,

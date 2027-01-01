@@ -45,7 +45,9 @@ class RouteInfoCard extends StatelessWidget {
                   AppSpacing.gapSm,
                   Expanded(
                     child: Text(
-                      'الطريق إلى ${destination.name}',
+                      state.arrived
+                          ? 'وصلت إلى ${destination.name}'
+                          : 'الطريق إلى ${destination.name}',
                       style: AppTextStyles.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -57,21 +59,23 @@ class RouteInfoCard extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Wrap(
-                      spacing: AppSpacing.sm,
-                      runSpacing: AppSpacing.xs,
-                      children: [
-                        InfoChip(
-                          label: formatDistance(route.distanceKm),
-                          icon: AppIcons.pin,
-                        ),
-                        // الزمن محسوب لسيارة (بروفايل driving بـ OSRM) فمنوضّح
-                        InfoChip(
-                          label: '${route.formattedDuration} بالسيارة',
-                          icon: AppIcons.clock,
-                        ),
-                      ],
-                    ),
+                    child: state.arrived
+                        ? const SizedBox.shrink()
+                        : Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.xs,
+                            children: [
+                              InfoChip(
+                                label: formatDistance(route.distanceKm),
+                                icon: AppIcons.pin,
+                              ),
+                              // الزمن محسوب لسيارة (بروفايل driving بـ OSRM) فمنوضّح
+                              InfoChip(
+                                label: '${route.formattedDuration} بالسيارة',
+                                icon: AppIcons.clock,
+                              ),
+                            ],
+                          ),
                   ),
                   TextButton(
                     onPressed: context.read<RouteCubit>().cancelRoute,
@@ -81,7 +85,7 @@ class RouteInfoCard extends StatelessWidget {
                         fontWeight: FontWeight.w800,
                       ),
                     ),
-                    child: const Text('إلغاء المسار'),
+                    child: Text(state.arrived ? 'إغلاق' : 'إلغاء المسار'),
                   ),
                 ],
               ),

@@ -4,13 +4,18 @@ import 'package:hawalayk/core/error/failure.dart';
 import 'package:hawalayk/core/error/result.dart';
 import 'package:hawalayk/features/route_navigation/data/Repository/route_repository.dart';
 import 'package:hawalayk/features/route_navigation/data/data_source/routing_remote_data_source.dart';
+import 'package:hawalayk/features/route_navigation/data/data_source/user_position_data_source.dart';
 import 'package:hawalayk/features/route_navigation/data/model/route_failure.dart';
 import 'package:hawalayk/features/route_navigation/data/model/route_info.dart';
 
 class RouteRepositoryImpl implements RouteRepository {
-  RouteRepositoryImpl(this._dataSource);
+  RouteRepositoryImpl(this._dataSource, this._positionDataSource);
 
   final RoutingRemoteDataSource _dataSource;
+  final UserPositionDataSource _positionDataSource;
+
+  @override
+  Stream<LatLng> watchUserPosition() => _positionDataSource.watchPosition();
 
   @override
   Future<Result<RouteInfo>> getRoute({
